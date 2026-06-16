@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  Dichiarazione del namespace TEI.
+  xmlns="http://www.tei-c.org/ns/1.0" = tutto il documento
+  usa il vocabolario TEI P5 (versione 5, quella attuale).
+-->
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+
+  
+  <teiHeader>
+
+    <fileDesc>
+    
+
+      <titleStmt>
+      
+        <title>
+          Pentedattilo. Descrizione storica del borgo medievale abbandonato.
+          Codifica TEI.
+        </title>
+        <author>
+          <!-- chi ha scritto/codificato questo file TEI -->
+          Sissi Imperatrice
+        </author>
+        <respStmt>
+        
+          <resp>Codifica TEI</resp>
+          <name>Sissi Imperatrice</name>
+        </respStmt>
+      </titleStmt>
+
+      <publicationStmt>
+      
+        <publisher>
+          Università di Bologna — Corso di Informatica Umanistica
+        </publisher>
+        <date when="2025">2025</date>
+        <availability>
+        
+          <licence target="https://creativecommons.org/licenses/by-nc/4.0/">
+            Licenza Creative Commons BY-NC 4.0
+          </licence>
+        </availability>
+      </publicationStmt>
+
+      <sourceDesc>
+      
+        <p>
+          Testo originale redatto per il progetto
+          "Borghi calabresi tra abbandono, memoria e rigenerazione.
+          Archivio digitale del patrimonio culturale territoriale".
+          Università di Bologna, A.A. 2024-2025.
+        </p>
+      </sourceDesc>
+
+    </fileDesc>
+
+    <encodingDesc>
+    
+      <projectDesc>
+        <p>
+          Questo file TEI fa parte dell'archivio digitale
+          "Borghi calabresi tra abbandono, memoria e rigenerazione".
+          La codifica segue le linee guida TEI P5.
+        </p>
+      </projectDesc>
+
+      <editorialDecl>
+      
+        <p>
+          MODELLO DI CODIFICA ADOTTATO:
+          Si è scelto di codificare i seguenti fenomeni testuali:
+        </p>
+        <p>
+          1. NOMI DI LUOGO (placeName): tutti i nomi geografici
+          presenti nel testo sono marcati con il tag placeName.
+          Quando possibile, sono arricchiti con l'attributo ref
+          che punta al record GeoNames corrispondente.
+        </p>
+        <p>
+          2. NOMI DI PERSONA (persName): tutti i nomi di persone
+          storiche sono marcati con persName e, quando disponibile,
+          collegati al record VIAF tramite l'attributo ref.
+        </p>
+        <p>
+          3. DATE (date): tutte le date storiche sono marcate con
+          il tag date e l'attributo when in formato ISO 8601.
+        </p>
+        <p>
+          4. TITOLI DI OPERE (title): i titoli di libri o opere
+          citate sono marcati con il tag title.
+        </p>
+        <p>
+          5. NOTE ESPLICATIVE (note): informazioni aggiuntive
+          non presenti nel testo principale.
+        </p>
+      </editorialDecl>
+
+    </encodingDesc>
+
+    <profileDesc>
+    
+      <langUsage>
+        <language ident="it">Italiano</language>
+      </langUsage>
+
+      <textClass>
+      <!-- classificazione tematica del testo -->
+        <keywords scheme="https://id.loc.gov/authorities/subjects/">
+        
+          <term>Ghost towns -- Italy -- Calabria</term>
+          <term>Cultural property -- Protection -- Italy</term>
+          <term>Earthquakes -- Italy -- Calabria -- History</term>
+        </keywords>
+      </textClass>
+
+    </profileDesc>
+
+  </teiHeader>
+  
+
+  <!-- ============================================================
+       TEXT — il corpo del documento TEI
+       Contiene il testo vero e proprio con la codifica.
+       ============================================================ -->
+  <text>
+    <body>
+
+      <!-- <div> in TEI = sezione del testo (diverso da HTML!)
+           type="descrizione" = attributo che indica il tipo di sezione -->
+      <div type="descrizione">
+
+        
+        <head>Pentedattilo — Descrizione storica</head>
+
+        
+        <p>
+          <!--
+            <hi rend="bold"> = highlighting con rendering bold.
+            In TEI non si usa <strong> come in HTML.
+            <hi> = highlighted, rend = rendering (come appare).
+          -->
+          <hi rend="bold">Pentedattilo</hi> è un borgo medievale abbandonato
+          situato nel comune di
+
+          
+          <placeName
+            ref="https://www.geonames.org/2524124/melito-di-porto-salvo.html"
+            type="settlement">
+            Melito di Porto Salvo
+          </placeName>,
+
+          in provincia di
+          <placeName
+            ref="https://www.geonames.org/2523630/reggio-calabria.html"
+            type="province">
+            Reggio Calabria
+          </placeName>,
+
+          in
+          <placeName
+            ref="https://www.geonames.org/2525355/calabria.html"
+            type="region">
+            Calabria
+          </placeName>.
+
+          Il suo nome deriva dal greco
+          
+          <foreign xml:lang="grc">pénte dáktyla</foreign>
+          (cinque dita), per la caratteristica forma della roccia
+          su cui sorge, che ricorda una mano aperta.
+          <note>
+            La roccia ha la forma di cinque picchi affilati che
+            si innalzano su una parete verticale, visibili da
+            grande distanza nella piana di Melito.
+          </note>
+        </p>
+
+        
+        <p>
+          Il borgo fu fondato probabilmente intorno all'
+          
+          <date notBefore="1000" notAfter="1100">XI secolo</date>
+
+          e visse per secoli come insediamento agricolo e feudale.
+          La sua storia fu segnata da eventi drammatici, tra cui la
+          <hi rend="bold">strage di Pentedattilo</hi> del
+          <date when="1686">1686</date>,
+
+          quando il barone
+          
+          <persName role="nobile">Bernardino Abenavoli</persName>
+
+          fu ucciso con tutta la sua famiglia dalla famiglia
+          <persName role="famiglia">Alberti</persName>
+          in una faida nobiliare.
+        </p>
+
+        
+        <p>
+          Il
+          <date when="1783-02-05">5 febbraio 1783</date>
+          un violento terremoto colpì la
+          <placeName
+            ref="https://www.geonames.org/2525355/calabria.html"
+            type="region">
+            Calabria
+          </placeName>
+          meridionale, causando ingenti danni al borgo.
+
+          <note type="storica">
+            Il terremoto del 1783 fu una delle più gravi catastrofi
+            sismiche della storia italiana, con una magnitudo stimata
+            intorno a 6.9 sulla scala Richter. Colpì duramente tutta
+            la Calabria meridionale e la Sicilia nord-orientale.
+          </note>
+
+          Gli abitanti sopravvissuti abbandonarono progressivamente
+          <placeName
+            ref="https://www.geonames.org/2523956/pentedattilo.html"
+            type="settlement">
+            Pentedattilo
+          </placeName>
+          per trasferirsi nella marina sottostante.
+          Il borgo fu definitivamente abbandonato nel corso del
+          <date notBefore="1900" notAfter="2000">XX secolo</date>.
+        </p>
+
+        
+        <p>
+          Oggi
+          <placeName
+            ref="https://www.geonames.org/2523956/pentedattilo.html"
+            type="settlement">
+            Pentedattilo
+          </placeName>
+          è uno dei borghi abbandonati più noti e fotografati d'Italia.
+          Fa parte del patrimonio culturale del territorio aspromontano
+          ed è oggetto di progetti di valorizzazione turistica e culturale.
+        </p>
+
+        
+        <div type="bibliografia">
+          <head>Riferimenti bibliografici</head>
+
+          <listBibl>
+          
+
+            <bibl>
+            
+              <author>
+                <!--
+                  <persName> per l'autore, con ref VIAF.
+                  Questo è un esempio di riconciliazione con VIAF.
+                -->
+                <persName ref="https://viaf.org/viaf/61572340/">
+                  Corrado Stajano
+                </persName>
+              </author>.
+              <title level="m">Africo</title>.
+              <pubPlace>
+                <placeName
+                  ref="https://www.geonames.org/3169070/rome.html"
+                  type="settlement">
+                  Roma
+                </placeName>
+              </pubPlace>:
+              <publisher>Einaudi</publisher>,
+              <date when="1979">1979</date>.
+              <note>
+                Pur dedicato principalmente ad Africo, il testo
+                contestualizza la realtà dei borghi abbandonati
+                calabresi nel secondo dopoguerra.
+              </note>
+            </bibl>
+
+            <bibl>
+              <author>
+                <persName>Autore non identificato</persName>
+              </author>.
+              Voce enciclopedica "Pentedattilo".
+              <title level="m">Wikipedia</title>.
+              <ref target="https://it.wikipedia.org/wiki/Pentedattilo">
+                https://it.wikipedia.org/wiki/Pentedattilo
+              </ref>.
+            </bibl>
+
+          </listBibl>
+        </div>
+        
+
+        
+        <div type="autorita">
+          <head>Record di autorità e vocabolari controllati</head>
+
+          <list>
+
+            <item>
+              <label>GeoNames — Luogo:</label>
+              <ref target="https://www.geonames.org/2523956/">
+                Pentedattilo (ID: 2523956)
+              </ref>
+            </item>
+
+            <item>
+              <label>LCSH — Soggetto:</label>
+              <ref target="https://id.loc.gov/authorities/subjects/sh85055089.html">
+                Ghost towns -- Italy -- Calabria (sh85055089)
+              </ref>
+            </item>
+
+            <item>
+              <label>VIAF — Persona:</label>
+              <ref target="https://viaf.org/viaf/61572340/">
+                Corrado Stajano (VIAF: 61572340)
+              </ref>
+            </item>
+
+          </list>
+        </div>
+        
+
+      </div>
+      
+
+    </body>
+  </text>
+
+</TEI>

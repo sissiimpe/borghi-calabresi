@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogo — Borghi Calabresi</title>
+
+  <!-- 
+    METADATI DUBLIN CORE per questa pagina
+    dc:type = "Collection" perché è la pagina che presenta la collezione
+  -->
+  <meta name="DC.title" content="Catalogo dei borghi calabresi">
+  <meta name="DC.type" content="Collection">
+  <meta name="DC.description" content="Catalogo delle risorse digitali sui borghi calabresi abbandonati o in rigenerazione, navigabile per mappa, filtri tematici e ricerca libera.">
+  <meta name="DC.language" content="it">
+  <meta name="DC.relation" content="index.html">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!--
+    LEAFLET CSS
+    Leaflet ha bisogno di caricare il suo foglio di stile per disegnare
+    la mappa correttamente (controlli zoom, popup, marker...).
+    DEVE essere caricato prima del nostro style.css.
+  -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <!-- Il nostro CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVBAR — identica all'index per coerenza del sito
+       ============================================================ -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-geo-alt-fill me-2"></i>Borghi Calabresi
+      </a>
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#navbarNav"
+              aria-controls="navbarNav" aria-expanded="false"
+              aria-label="Apri menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-fill me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="catalogo.html"><i class="bi bi-grid-fill me-1"></i>Catalogo</a></li>
+          <li class="nav-item"><a class="nav-link" href="borgo.html"><i class="bi bi-file-earmark-text-fill me-1"></i>Scheda Item</a></li>
+          <li class="nav-item"><a class="nav-link" href="dati.html"><i class="bi bi-table me-1"></i>Dati</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#progetto"><i class="bi bi-info-circle-fill me-1"></i>Il Progetto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HEADER PAGINA CATALOGO
+       Intestazione semplice, meno "eroica" dell'index — questa è 
+       una pagina funzionale, non di presentazione.
+       ============================================================ -->
+  <header class="page-header">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active">Catalogo</li>
+        </ol>
+      </nav>
+      <h1 class="page-title">Catalogo della collezione</h1>
+      <p class="page-subtitle">
+        10 borghi calabresi · risorse eterogenee · navigazione multipla
+      </p>
+    </div>
+  </header>
+
+  <main>
+
+    
+    <section class="filters-section py-4" id="filtri">
+      <div class="container">
+        <div class="filters-bar">
+
+          <!-- RICERCA LIBERA (google-like) -->
+          <div class="filter-group filter-search">
+            <label for="searchInput" class="filter-label">
+              <i class="bi bi-search me-1"></i>Cerca
+            </label>
+            <input type="text" 
+                   id="searchInput" 
+                   class="form-control search-input" 
+                   placeholder="Nome del borgo, luogo, parola chiave...">
+            
+          </div>
+
+          <!-- FILTRO PER STATO -->
+          <div class="filter-group">
+            <label class="filter-label">
+              <i class="bi bi-flag me-1"></i>Stato
+            </label>
+            <div class="filter-buttons" id="filtroStato">
+              <button class="filter-btn active" data-filter="tutti">Tutti</button>
+              <button class="filter-btn" data-filter="abbandonato">Abbandonato</button>
+              <button class="filter-btn" data-filter="rigenerazione">In rigenerazione</button>
+              <button class="filter-btn" data-filter="attivo">Attivo</button>
+            </div>
+          </div>
+
+          <!-- FILTRO PER TIPOLOGIA DOCUMENTARIA -->
+          <div class="filter-group">
+            <label class="filter-label">
+              <i class="bi bi-collection me-1"></i>Tipologia
+            </label>
+            <div class="filter-buttons" id="filtroTipo">
+              <button class="filter-btn active" data-filter="tutti">Tutte</button>
+              <button class="filter-btn" data-filter="fotografia">
+                <i class="bi bi-camera me-1"></i>Foto
+              </button>
+              <button class="filter-btn" data-filter="video">
+                <i class="bi bi-camera-video me-1"></i>Video
+              </button>
+              <button class="filter-btn" data-filter="audio">
+                <i class="bi bi-mic me-1"></i>Audio
+              </button>
+              <button class="filter-btn" data-filter="testo">
+                <i class="bi bi-file-text me-1"></i>Testo
+              </button>
+              <button class="filter-btn" data-filter="cartografia">
+                <i class="bi bi-map me-1"></i>Mappa
+              </button>
+            </div>
+          </div>
+
+          <!-- ORDINAMENTO -->
+          <div class="filter-group">
+            <label for="sortSelect" class="filter-label">
+              <i class="bi bi-sort-down me-1"></i>Ordina
+            </label>
+            <select id="sortSelect" class="form-select sort-select">
+              <option value="default">Default</option>
+              <option value="az">A → Z</option>
+              <option value="za">Z → A</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Contatore risultati -->
+        <div class="results-count mt-3">
+          <span id="risultatiCount">Mostrati <strong>10</strong> borghi su 10</span>
+        </div>
+
+      </div>
+    </section>
+    <!-- Fine filtri -->
+
+    
+    <section class="map-section" id="mappa">
+      <div class="container-fluid px-0">
+
+        <div class="map-header">
+          <div class="container">
+            <h2 class="map-title">
+              <i class="bi bi-map me-2"></i>Navigazione geografica
+            </h2>
+            <p class="map-subtitle">Clicca su un marker per aprire la scheda del borgo</p>
+          </div>
+        </div>
+
+        
+        <div id="map" style="height: 450px; width: 100%;"></div>
+
+      </div>
+    </section>
+    <!-- Fine mappa -->
+
+    
+    <section class="catalog-section py-5" id="catalogo-grid">
+      <div class="container">
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="borghiGrid">
+
+          <!-- ==========================================
+               CARD 1: PENTEDATTILO
+               item principale — ha la scheda analitica
+               ========================================== -->
+          <div class="col borgo-item" 
+               data-stato="abbandonato" 
+               data-tipo="fotografia" 
+               data-nome="pentedattilo">
+            <div class="card borgo-card h-100">
+              <div class="card-img-wrapper">
+                <img src="img/Pentedattilo.jpg" 
+                     class="card-img-top"
+                     alt="Veduta del borgo medievale di Pentedattilo sulla roccia a forma di mano"
+                     onerror="this.src='img/placeholder.svg'">
+                <span class="card-badge badge-abbandonato">Abbandonato</span>
+                <span class="card-type-badge">
+                  <i class="bi bi-camera"></i> Fotografia
+                </span>
+                <!-- Badge "ITEM PRINCIPALE" — segnala la scheda analitica -->
+                <span class="card-main-badge">★ Item principale</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span><i class="bi bi-geo-alt me-1"></i>Reggio Calabria</span>
+                  <span><i class="bi bi-calendar3 me-1"></i>sec. XI–1783</span>
+                </div>
+                <h3 class="card-title">Pentedattilo</h3>
+                <p class="card-text">
+                  Borgo medievale su roccia a forma di mano (dal greco <em>pénte dáktyla</em>). 
+                  Abbandonato dopo il terremoto del 1783. Oggi meta turistica e 
+                  oggetto di progetti di conservazione.
+                </p>
+                <div class="card-subjects">
+                  <span class="subject-tag">borghi abbandonati</span>
+                  <span class="subject-tag">architettura medievale</span>
+                  <span class="subject-tag">Aspromonte</span>
+                </div>
+              </div>
+              <div class="card-footer bg-transparent border-0">
+                
+                <a href="borgo.html" class="btn btn-borgo w-100" rel="item">
+                  <i class="bi bi-arrow-right-circle me-2"></i>Scheda analitica completa
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               CARD 2: ROGHUDI VECCHIO
+               ========================================== -->
+          <div class="col borgo-item"
+               data-stato="abbandonato"
+               data-tipo="video"
+               data-nome="roghudi vecchio">
+            <div class="card borgo-card h-100">
+              <div class="card-img-wrapper">
+                <img src="img/Roghudi.jpg"
+                     class="card-img-top"
+                     alt="Panoramica di Roghudi Vecchio sul torrente Amendolea in Aspromonte"
+                     onerror="this.src='img/placeholder.svg'">
+                <span class="card-badge badge-abbandonato">Abbandonato</span>
+                <span class="card-type-badge"><i class="bi bi-camera-video"></i> Video</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span><i class="bi bi-geo-alt me-1"></i>Reggio Calabria</span>
+                  <span><i class="bi bi-calendar3 me-1"></i>evacuato 1971</span>
+                </div>
+                <h3 class="card-title">Roghudi Vecchio</h3>
+                <p class="card-text">
+                  Abitato grecanico dell'Aspromonte, evacuato nel 1971 dopo 
+                  un'alluvione. La comunità conserva la lingua greco-calabra 
+                  (<em>griko</em>) e tradizioni millenarie.
+                </p>
+                <div class="card-subjects">
+                  <span class="subject-tag">comunità grecanica</span>
+                  <span class="subject-tag">lingua griko</span>
+                  <span class="subject-tag">patrimonio immateriale</span>
+                </div>
+              </div>
+              <div class="card-footer bg-transparent border-0">
+                <a href="#" class="btn btn-borgo-outline w-100" rel="item">
+                  <i class="bi bi-arrow-right-circle me-2"></i>Vedi scheda
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               CARD 3: AFRICO VECCHIO
+               ========================================== -->
+          <div class="col borgo-item"
+               data-stato="abbandonato"
+               data-tipo="testo"
+               data-nome="africo vecchio">
+            <div class="card borgo-card h-100">
+              <div class="card-img-wrapper">
+                <img src="img/Africo.jpg"
+                     class="card-img-top"
+                     alt="Rovine del borgo di Africo Vecchio nell'Aspromonte calabrese"
+                     onerror="this.src='img/placeholder.svg'">
+                <span class="card-badge badge-abbandonato">Abbandonato</span>
+                <span class="card-type-badge"><i class="bi bi-file-text"></i> Testo</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span><i class="bi bi-geo-alt me-1"></i>Reggio Calabria</span>
+                  <span><i class="bi bi-calendar3 me-1"></i>evacuato 1951</span>
+                </div>
+                <h3 class="card-title">Africo Vecchio</h3>
+                <p class="card-text">
+                  Borgo tra i più poveri d'Italia, reso celebre dal libro 
+                  <em>Africo</em> di Corrado Stajano (1979). Evacuato dopo 
+                  l'alluvione del 1951. Le rovine sono ancora visibili.
+                </p>
+                <div class="card-subjects">
+                  <span class="subject-tag">povertà meridionale</span>
+                  <span class="subject-tag">alluvione 1951</span>
+                  <span class="subject-tag">letteratura</span>
+                </div>
+              </div>
+              <div class="card-footer bg-transparent border-0">
+                <a href="#" class="btn btn-borgo-outline w-100" rel="item">
+                  <i class="bi bi-arrow-right-circle me-2"></i>Vedi scheda
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               CARD 4: BRANCALEONE VECCHIA
+               ========================================== -->
+          <div class="col borgo-item"
+               data-stato="abbandonato"
+               data-tipo="fotografia"
+               data-nome="brancaleone vecchia">
+            <div class="card borgo-card h-100">
+              <div class="card-img-wrapper">
+                <img src="img/Brancaleone.jpg"
+                     class="card-img-top"
+                     alt="Vista aerea di Brancaleone Vecchia con le rovine del borgo sul promontorio"
+                     onerror="this.src='img/placeholder.svg'">
+                <span class="card-badge badge-abbandonato">Abbandonato</span>
+                <span class="card-type-badge"><i class="bi bi-camera"></i> Fotografia aerea</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span><i class="bi bi-geo-alt me-1"></i>Reggio Calabria</span>
+                  <span><i class="bi bi-calendar3 me-1"></i>evacuato 1947</span>
+                </div>
+                <h3 class="card-title">Brancaleone Vecchia</h3>
+                <p class="card-text">
+                  Borgo sulla costa jonica, abbandonato dopo il terremoto 
+                  del 1947. Le rovine sovrastano il mare con un panorama 
+                  suggestivo. Oggi visitabile.
+                </p>
+                <div class="card-subjects">
+                  <span class="subject-tag">costa jonica</span>
+                  <span class="subject-tag">terremoto</span>
+                  <span class="subject-tag">archeologia moderna</span>
+                </div>
+              </div>
+              <div class="card-footer bg-transparent border-0">
+                <a href="#" class="btn btn-borgo-outline w-100" rel="item">
+                  <i class="bi bi-arrow-right-circle me-2"></i>Vedi scheda
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               CARD 5: SAMO
+               ========================================== -->
+          <div class="col borgo-item"
+               data-stato="abbandonato"
+               data-tipo="audio"
+               data-nome="samo">
+            <div class="card borgo-card h-100">
+              <div class="card-img-wrapper">
+                <img src="img/Samo.jpg"
+                     class="card-img-top"
+                     alt="Il borgo abbandonato di Samo nell'entroterra calabrese"
+                     onerror="this.src='img/placeholder.svg'">
+                <span class="card-badge badge-abbandonato">Abbandonato</span>
+                <span class="card-type-badge"><i class="bi bi-mic"></i> Audio</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span><i class="bi bi-geo-alt me-1"></i>Reggio Calabria</span>
+                  <span><i class="bi bi-calendar3 me-1"></i>sec. XX</span>
+                </div>
+                <h3 class="card-title">Samo</h3>
+                <p class="card-text">
+                  Piccolo borgo dell'entroterra reggino, progressivamente 
+                  abbandonato nel corso del Novecento per lo spopolamento. 
+                  Documentato attraverso testimonianze orali degli anziani.
+                </p>
+                <div class="card-subjects">
+                  <span class="subject-tag">spopolamento</span>
+                  <span class="subject-tag">storia orale</span>
+                  <span class="subject-tag">memoria</span>
+                </div>
+              </div>
+              <div class="card-footer bg-transparent border-0">
+                <a href="#" class="btn btn-borgo-outline w-100" rel="item">
+                  <i class="bi bi-arrow-right-circle me-2"></i>Vedi scheda
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               CARD 6: CANOLO VECCHIO
+               ========================================== -->
+          <div class="col borgo-item"
+               data-stato="abbandonato"
+               data-tipo="cartografia"
+               data-nome="canolo vecchio">
+            <div class="card borgo-card h-100">
+              <div class="card-img-wrapper">
+                <img src="img/Canolo.jpg"
+                     class="card-img-top"
+                     alt="Mappa storica e rovine del borgo di Canolo Vecchio in Calabria"
+                     onerror="this.src='img/placeholder.svg'">
+                <span class="card-badge badge-abbandonato">Abbandonato</span>
+                <span class="card-type-badge"><i class="bi bi-map"></i> Cartografia</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span><i class="bi bi-geo-alt me-1"></i>Reggio Calabria</span>
+                  <span><i class="bi bi-calendar3 me-1"></i>abbandonato 1783</span>
+                </div>
+                <h3 class="card-title">Canolo Vecchio</h3>
+                <p class="card-text">
+                  Documentato principalmente attraverso cartografia storica 
+                  del XVIII e XIX secolo. Il terremoto del 1783 ne causò 
+                  l'abbandono definitivo.
+                </p>
+                <div class="card-subjects">
+                  <span class="subject-tag">terremoto 1783</span>
+                  <span class="subject-tag">cartografia storica</span>
+                  <span class="subject-tag">Aspromonte</span>
+                </div>
+              </div>
+              <div class="card-footer bg-transparent border-0">
+                <a href="#" class="btn btn-borgo-outline w-100" rel="item">
+                  <i class="bi bi-arrow-right-circle me-2"></i>Vedi scheda
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               CARD 7: FERRUZZANO VECCHIO
+               ========================================== -->
+          <div class="col borgo-item"
+               data-stato="abbandonato"
+               data-tipo="fotografia"
+               data-nome="ferruzzano vecchio">
+            <div class="card borgo-card h-100">
+              <div class="card-img-wrapper">
+                <img src="img/Ferruzzano.jpg"
+                     class="card-img-top"
+                     alt="Le rovine di Ferruzzano Vecchio sulla costa jonica reggina"
+                     onerror="this.src='img/placeholder.svg'">
+                <span class="card-badge badge-abbandonato">Abbandonato</span>
+                <span class="card-type-badge"><i class="bi bi-camera"></i> Fotografia</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span><i class="bi bi-geo-alt me-1"></i>Reggio Calabria</span>
+                  <span><i class="bi bi-calendar3 me-1"></i>evacuato 1947</span>
+                </div>
+                <h3 class="card-title">Ferruzzano Vecchio</h3>
+                <p class="card-text">
+                  Borgo sul versante ionico dell'Aspromonte, abbandonato 
+                  dopo il terremoto del 1947. Le rovine convivono con 
+                  ulivi e vegetazione spontanea.
+                </p>
+                <div class="card-subjects">
+                  <span class="subject-tag">costa jonica</span>
+                  <span class="subject-tag">rovine</span>
+                  <span class="subject-tag">paesaggio</span>
+                </div>
+              </div>
+              <div class="card-footer bg-transparent border-0">
+                <a href="#" class="btn btn-borgo-outline w-100" rel="item">
+                  <i class="bi bi-arrow-right-circle me-2"></i>Vedi scheda
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               CARD 8: GALATRO
+               ========================================== -->
+          <div class="col borgo-item"
+               data-stato="rigenerazione"
+               data-tipo="testo"
+               data-nome="galatro">
+            <div class="card borgo-card h-100">
+              <div class="card-img-wrapper">
+                <img src="img/Galatro.jpg"
+                     class="card-img-top"
+                     alt="Il borgo di Galatro oggetto di progetti di rigenerazione culturale"
+                     onerror="this.src='img/placeholder.svg'">
+                <span class="card-badge badge-rigenerazione">In rigenerazione</span>
+                <span class="card-type-badge"><i class="bi bi-file-text"></i> Testo</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span><i class="bi bi-geo-alt me-1"></i>Reggio Calabria</span>
+                  <span><i class="bi bi-calendar3 me-1"></i>progetto dal 2018</span>
+                </div>
+                <h3 class="card-title">Galatro</h3>
+                <p class="card-text">
+                  Caso studio di rigenerazione culturale: il comune ha 
+                  attivato programmi per attrarre nuovi residenti e 
+                  valorizzare il patrimonio locale. Modello virtuoso.
+                </p>
+                <div class="card-subjects">
+                  <span class="subject-tag">rigenerazione</span>
+                  <span class="subject-tag">politiche culturali</span>
+                  <span class="subject-tag">caso studio</span>
+                </div>
+              </div>
+              <div class="card-footer bg-transparent border-0">
+                <a href="#" class="btn btn-borgo-outline w-100" rel="item">
+                  <i class="bi bi-arrow-right-circle me-2"></i>Vedi scheda
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               CARD 9: AMENDOLEA
+               ========================================== -->
+          <div class="col borgo-item"
+               data-stato="abbandonato"
+               data-tipo="fotografia"
+               data-nome="amendolea">
+            <div class="card borgo-card h-100">
+              <div class="card-img-wrapper">
+                <img src="img/Amendolea.jpg"
+                     class="card-img-top"
+                     alt="Il castello e le rovine del borgo di Amendolea nell'Aspromonte"
+                     onerror="this.src='img/placeholder.svg'">
+                <span class="card-badge badge-abbandonato">Abbandonato</span>
+                <span class="card-type-badge"><i class="bi bi-camera"></i> Fotografia</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span><i class="bi bi-geo-alt me-1"></i>Reggio Calabria</span>
+                  <span><i class="bi bi-calendar3 me-1"></i>abbandonato 1971</span>
+                </div>
+                <h3 class="card-title">Amendolea</h3>
+                <p class="card-text">
+                  Antico borgo grecanico nel cuore dell'Aspromonte, dominato 
+                  dalle rovine di un castello normanno. Il torrente Amendolea 
+                  ne ha segnato la storia.
+                </p>
+                <div class="card-subjects">
+                  <span class="subject-tag">castello normanno</span>
+                  <span class="subject-tag">grecanico</span>
+                  <span class="subject-tag">Aspromonte</span>
+                </div>
+              </div>
+              <div class="card-footer bg-transparent border-0">
+                <a href="#" class="btn btn-borgo-outline w-100" rel="item">
+                  <i class="bi bi-arrow-right-circle me-2"></i>Vedi scheda
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               CARD 10: POLSI (SANTUARIO)
+               ========================================== -->
+          <div class="col borgo-item"
+               data-stato="attivo"
+               data-tipo="audio"
+               data-nome="polsi santuario">
+            <div class="card borgo-card h-100">
+              <div class="card-img-wrapper">
+                <img src="img/Polsi.jpg"
+                     class="card-img-top"
+                     alt="Il Santuario della Madonna di Polsi nel cuore dell'Aspromonte"
+                     onerror="this.src='img/placeholder.svg'">
+                <span class="card-badge badge-attivo">Attivo</span>
+                <span class="card-type-badge"><i class="bi bi-mic"></i> Audio</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span><i class="bi bi-geo-alt me-1"></i>Reggio Calabria</span>
+                  <span><i class="bi bi-calendar3 me-1"></i>sec. XII – oggi</span>
+                </div>
+                <h3 class="card-title">Polsi — Santuario</h3>
+                <p class="card-text">
+                  Il Santuario della Madonna di Polsi è uno dei luoghi di 
+                  culto più importanti della Calabria. La festa annuale 
+                  (settembre) è patrimonio immateriale vivente.
+                </p>
+                <div class="card-subjects">
+                  <span class="subject-tag">patrimonio immateriale</span>
+                  <span class="subject-tag">culto mariano</span>
+                  <span class="subject-tag">tradizioni</span>
+                </div>
+              </div>
+              <div class="card-footer bg-transparent border-0">
+                <a href="#" class="btn btn-borgo-outline w-100" rel="item">
+                  <i class="bi bi-arrow-right-circle me-2"></i>Vedi scheda
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <!-- Fine griglia cards -->
+
+        <!-- Messaggio quando nessun risultato corrisponde al filtro -->
+        <div id="noResults" class="no-results d-none">
+          <i class="bi bi-search"></i>
+          <p>Nessun borgo trovato con questi filtri.</p>
+          <button onclick="resetFiltri()" class="btn btn-outline-secondary">
+            Reimposta filtri
+          </button>
+        </div>
+
+      </div>
+    </section>
+    <!-- Fine griglia catalogo -->
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER — identico all'index
+       ============================================================ -->
+  <footer class="site-footer py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h4 class="footer-title">Borghi Calabresi</h4>
+          <p class="footer-text">Archivio digitale del patrimonio culturale territoriale calabrese.</p>
+          <p class="footer-text"><i class="bi bi-c-circle me-1"></i>Licenza: <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h4 class="footer-title">Navigazione</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalogo.html">Catalogo</a></li>
+            <li><a href="borgo.html">Scheda Item</a></li>
+            <li><a href="dati.html">Dati</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h4 class="footer-title">Risorse esterne</h4>
+          <ul class="footer-links">
+            <li><a href="https://www.dublincore.org/" target="_blank" rel="noopener">Dublin Core ↗</a></li>
+            <li><a href="https://www.tei-c.org/" target="_blank" rel="noopener">TEI-C ↗</a></li>
+            <li><a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames ↗</a></li>
+            <li><a href="https://viaf.org/" target="_blank" rel="noopener">VIAF ↗</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h4 class="footer-title">File dati</h4>
+          <ul class="footer-links">
+            <li><a href="xml/metadata.xml" target="_blank"><i class="bi bi-file-code me-1"></i>XML Dublin Core</a></li>
+            <li><a href="xml/tei.xml" target="_blank"><i class="bi bi-file-code me-1"></i>XML TEI</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-divider mt-4">
+      <div class="row">
+        <div class="col text-center">
+          <small class="footer-copy">Progetto DH — HTML5, Bootstrap 5, Leaflet, Dublin Core, TEI — GitHub Pages</small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT — tutto in fondo al body
+       ============================================================ -->
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!--
+    LEAFLET JS
+    La libreria vera e propria di Leaflet. Va caricata DOPO il CSS di Leaflet
+    e PRIMA del nostro codice che la usa.
+  -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // ============================================================
+    // 1. INIZIALIZZAZIONE MAPPA LEAFLET
+    // ============================================================
+
+    /*
+      L.map('map'): crea una mappa nel div con id="map"
+      setView([lat, lng], zoom): centra la mappa su Reggio Calabria
+      - 38.1 = latitudine (nord-sud)
+      - 15.9 = longitudine (est-ovest)
+      - 10 = livello di zoom (1=mondo, 18=edificio)
+    */
+    const mappa = L.map('map').setView([38.1, 15.9], 10);
+
+    /*
+      L.tileLayer: aggiunge il "tappeto" cartografico di OpenStreetMap.
+      {z}/{x}/{y}: parametri dinamici per caricare i "tile" (piastrelle) 
+      giusti a seconda dello zoom e della posizione.
+      attribution: attribuzione obbligatoria per rispettare la licenza di OSM.
+    */
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '© <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors'
+    }).addTo(mappa);
+
+    // ============================================================
+    // Dati dei borghi per la mappa
+    // Ogni borgo ha: coordinate, nome, stato, descrizione breve, link
+    // ============================================================
+    const borghi = [
+      {
+        lat: 37.9645, lng: 15.7675,
+        nome: "Pentedattilo",
+        stato: "Abbandonato",
+        desc: "Borgo medievale su roccia a forma di mano. Abbandonato dopo il terremoto del 1783.",
+        link: "borgo.html",
+        colore: "#C0392B"   // rosso = abbandonato
+      },
+      {
+        lat: 37.9253, lng: 15.9147,
+        nome: "Roghudi Vecchio",
+        stato: "Abbandonato",
+        desc: "Abitato grecanico evacuato nel 1971. Patrimonio immateriale della lingua griko.",
+        link: "#",
+        colore: "#C0392B"
+      },
+      {
+        lat: 38.0058, lng: 15.9714,
+        nome: "Africo Vecchio",
+        stato: "Abbandonato",
+        desc: "Borgo povero dell'Aspromonte, evacuato nel 1951. Reso celebre da Corrado Stajano.",
+        link: "#",
+        colore: "#C0392B"
+      },
+      {
+        lat: 37.9611, lng: 16.1019,
+        nome: "Brancaleone Vecchia",
+        stato: "Abbandonato",
+        desc: "Borgo sulla costa jonica, abbandonato dopo il terremoto del 1947.",
+        link: "#",
+        colore: "#C0392B"
+      },
+      {
+        lat: 38.0189, lng: 16.0258,
+        nome: "Samo",
+        stato: "Abbandonato",
+        desc: "Piccolo borgo dell'entroterra reggino. Documentato con testimonianze orali.",
+        link: "#",
+        colore: "#C0392B"
+      },
+      {
+        lat: 38.1042, lng: 16.0531,
+        nome: "Canolo Vecchio",
+        stato: "Abbandonato",
+        desc: "Documentato da cartografia storica. Abbandonato dopo il terremoto del 1783.",
+        link: "#",
+        colore: "#C0392B"
+      },
+      {
+        lat: 38.0447, lng: 16.1119,
+        nome: "Ferruzzano Vecchio",
+        stato: "Abbandonato",
+        desc: "Borgo ionico, evacuato nel 1947. Le rovine convivono con ulivi antichi.",
+        link: "#",
+        colore: "#C0392B"
+      },
+      {
+        lat: 38.2914, lng: 16.1747,
+        nome: "Galatro",
+        stato: "In rigenerazione",
+        desc: "Caso studio di rigenerazione culturale. Modello di valorizzazione del patrimonio.",
+        link: "#",
+        colore: "#27AE60"   // verde = rigenerazione
+      },
+      {
+        lat: 37.9836, lng: 15.8903,
+        nome: "Amendolea",
+        stato: "Abbandonato",
+        desc: "Borgo grecanico con castello normanno. Abbandonato nel 1971.",
+        link: "#",
+        colore: "#C0392B"
+      },
+      {
+        lat: 38.0392, lng: 15.8647,
+        nome: "Polsi — Santuario",
+        stato: "Attivo",
+        desc: "Santuario della Madonna di Polsi. Patrimonio immateriale vivente.",
+        link: "#",
+        colore: "#2980B9"   // blu = attivo
+      }
+    ];
+
+    // ============================================================
+    // Aggiunge i marker alla mappa
+    // ============================================================
+    borghi.forEach(function(borgo) {
+      /*
+        L.circleMarker: marker circolare personalizzabile.
+        Usiamo circleMarker invece del marker a goccia standard 
+        perché ci permette di colorarlo in base allo stato del borgo.
+        
+        bindPopup: aggiunge un popup che appare al click.
+      */
+      var marker = L.circleMarker([borgo.lat, borgo.lng], {
+        radius: 10,
+        fillColor: borgo.colore,
+        color: 'white',
+        weight: 2,
+        opacity: 1,
+        fillOpacity: 0.85
+      });
+
+      // Contenuto HTML del popup
+      marker.bindPopup(`
+        <div class="mappa-popup">
+          <h4>${borgo.nome}</h4>
+          <span class="popup-stato" style="background-color:${borgo.colore}">
+            ${borgo.stato}
+          </span>
+          <p>${borgo.desc}</p>
+          <a href="${borgo.link}" class="popup-link">Vedi scheda →</a>
+        </div>
+      `);
+
+      // Tooltip (appare al passaggio del mouse, senza cliccare)
+      marker.bindTooltip(borgo.nome, { permanent: false, direction: 'top' });
+
+      marker.addTo(mappa);
+    });
+
+    // Legenda della mappa
+    var legenda = L.control({ position: 'bottomright' });
+    legenda.onAdd = function() {
+      var div = L.DomUtil.create('div', 'mappa-legenda');
+      div.innerHTML = `
+        <strong>Legenda</strong>
+        <div><span style="background:#C0392B"></span> Abbandonato</div>
+        <div><span style="background:#27AE60"></span> In rigenerazione</div>
+        <div><span style="background:#2980B9"></span> Attivo</div>
+      `;
+      return div;
+    };
+    legenda.addTo(mappa);
+
+    // ============================================================
+    // 2. SISTEMA DI FILTRI
+    // ============================================================
+
+    
+    let filtroStatoAttivo = 'tutti';
+    let filtroTipoAttivo = 'tutti';
+    let testoRicerca = '';
+
+    /*
+      applicaFiltri(): funzione principale che mostra/nasconde le cards.
+      Viene chiamata ogni volta che un filtro cambia.
+    */
+    function applicaFiltri() {
+      // Prendo tutte le cards (elementi con classe .borgo-item)
+      const cards = document.querySelectorAll('.borgo-item');
+      let visibili = 0;
+
+      cards.forEach(function(card) {
+        // Leggo i valori degli attributi data-* della card
+        const stato = card.getAttribute('data-stato');
+        const tipo = card.getAttribute('data-tipo');
+        const nome = card.getAttribute('data-nome');
+
+        // Controllo se la card soddisfa tutti e tre i filtri
+        const passaStato = filtroStatoAttivo === 'tutti' || stato === filtroStatoAttivo;
+        const passaTipo  = filtroTipoAttivo === 'tutti'  || tipo === filtroTipoAttivo;
+        const passaRicerca = testoRicerca === '' || nome.includes(testoRicerca.toLowerCase());
+
+        if (passaStato && passaTipo && passaRicerca) {
+          card.style.display = '';   // mostra la card
+          visibili++;
+        } else {
+          card.style.display = 'none';  // nasconde la card
+        }
+      });
+
+      // Aggiorno il contatore risultati
+      document.getElementById('risultatiCount').innerHTML =
+        'Mostrati <strong>' + visibili + '</strong> borghi su 10';
+
+      // Mostro il messaggio "nessun risultato" se necessario
+      const noResults = document.getElementById('noResults');
+      if (visibili === 0) {
+        noResults.classList.remove('d-none');
+      } else {
+        noResults.classList.add('d-none');
+      }
+    }
+
+    // ============================================================
+    // Gestione click sui bottoni filtro STATO
+    // ============================================================
+    document.querySelectorAll('#filtroStato .filter-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        // Rimuovo la classe active da tutti i bottoni del gruppo
+        document.querySelectorAll('#filtroStato .filter-btn').forEach(function(b) {
+          b.classList.remove('active');
+        });
+        // Aggiungo active al bottone cliccato
+        this.classList.add('active');
+        // Aggiorno il filtro attivo e riapplico
+        filtroStatoAttivo = this.getAttribute('data-filter');
+        applicaFiltri();
+      });
+    });
+
+    // ============================================================
+    // Gestione click sui bottoni filtro TIPO
+    // ============================================================
+    document.querySelectorAll('#filtroTipo .filter-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('#filtroTipo .filter-btn').forEach(function(b) {
+          b.classList.remove('active');
+        });
+        this.classList.add('active');
+        filtroTipoAttivo = this.getAttribute('data-filter');
+        applicaFiltri();
+      });
+    });
+
+    // ============================================================
+    // Gestione ricerca testuale
+    // ============================================================
+    document.getElementById('searchInput').addEventListener('input', function() {
+      /*
+        'input': si attiva ad ogni tasto premuto (in tempo reale).
+        this.value: il testo attuale nell'input.
+        toLowerCase(): converte in minuscolo per ricerca case-insensitive
+        (così "Pentedattilo" e "pentedattilo" danno lo stesso risultato).
+      */
+      testoRicerca = this.value.toLowerCase();
+      applicaFiltri();
+    });
+
+    // ============================================================
+    // Gestione ordinamento A-Z / Z-A
+    // ============================================================
+    document.getElementById('sortSelect').addEventListener('change', function() {
+      const grid = document.getElementById('borghiGrid');
+      const items = Array.from(grid.querySelectorAll('.borgo-item'));
+
+      items.sort(function(a, b) {
+        const nomeA = a.getAttribute('data-nome');
+        const nomeB = b.getAttribute('data-nome');
+        if (this.value === 'az') return nomeA.localeCompare(nomeB);
+        if (this.value === 'za') return nomeB.localeCompare(nomeA);
+        return 0; // default: nessun ordinamento
+      }.bind(this));
+
+      // Reinserisco le cards nell'ordine nuovo
+      items.forEach(function(item) { grid.appendChild(item); });
+    });
+
+    // ============================================================
+    // Reset filtri
+    // ============================================================
+    function resetFiltri() {
+      filtroStatoAttivo = 'tutti';
+      filtroTipoAttivo = 'tutti';
+      testoRicerca = '';
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('.filter-btn').forEach(function(b) {
+        b.classList.remove('active');
+      });
+      document.querySelectorAll('.filter-btn[data-filter="tutti"]').forEach(function(b) {
+        b.classList.add('active');
+      });
+      applicaFiltri();
+    }
+
+    // Navbar scroll effect (come nell'index)
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('mainNav');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+  </script>
+
+</body>
+</html>

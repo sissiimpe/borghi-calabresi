@@ -1,0 +1,1447 @@
+/*
+  style.css — Foglio di stile principale
+  Progetto: Borghi Calabresi tra abbandono, memoria e rigenerazione
+  
+  STRUTTURA DEL FILE:
+  1. Variabili CSS (colori, font, spazi)
+  2. Reset e base
+  3. Navbar
+  4. Hero Section
+  5. Sezione statistiche
+  6. Sezione Progetto
+  7. Accordion FAIR
+  8. Cards borghi
+  9. Sezione navigazione
+  10. Sezione standard
+  11. Footer
+  12. Utilità responsive
+
+  COS'È UN FILE CSS?
+  CSS (Cascading Style Sheets) è il linguaggio che definisce l'aspetto 
+  della pagina HTML. In HTML diciamo COSA c'è (un titolo, un paragrafo),
+  in CSS diciamo COME appare (colore, dimensione, margini).
+  
+  SINTASSI BASE:
+  selettore { proprietà: valore; }
+  
+  Esempio: h1 { color: red; font-size: 32px; }
+*/
+
+
+/* ============================================================
+   1. VARIABILI CSS (Custom Properties)
+   
+   Le variabili CSS si definiscono dentro :root (che rappresenta
+   l'elemento radice della pagina, cioè <html>).
+   
+   PERCHÉ LE VARIABILI?
+   Se vogliamo cambiare il colore principale del sito, invece di
+   cercarlo in 50 posti diversi, cambiamo solo questa riga e si
+   aggiorna tutto automaticamente. È manutenzione semplificata.
+   ============================================================ */
+
+:root {
+  /* Colori principali — palette ispirata alla terra, ai borghi, 
+     alla Calabria: ocra, terracotta, pietra antica */
+  --colore-primario: #8B4513;      /* Saddlebrown: marrone terracotta */
+  --colore-secondario: #C0392B;    /* Pompeian red: rosso borghi */
+  --colore-accento: #D4A017;       /* Oro antico */
+  --colore-scuro: #2C1810;         /* Bruno scuro per testi */
+  --colore-chiaro: #FDF6EC;        /* Avorio per sfondi chiari */
+  --colore-neutro: #6B7280;        /* Grigio per testi secondari */
+  
+  /* Font families */
+  --font-titoli: 'Playfair Display', Georgia, serif;    /* Elegante, editoriale */
+  --font-corpo: 'Source Serif 4', Georgia, serif;       /* Leggibile, accademico */
+  
+  /* Spaziature */
+  --spazio-xs: 0.5rem;    /* rem = relativo alla dimensione base del font */
+  --spazio-sm: 1rem;
+  --spazio-md: 1.5rem;
+  --spazio-lg: 3rem;
+  --spazio-xl: 5rem;
+  
+  /* Ombra standard */
+  --ombra-card: 0 4px 20px rgba(44, 24, 16, 0.1);
+  --ombra-hover: 0 8px 30px rgba(44, 24, 16, 0.2);
+  
+  /* Transizione standard per animazioni hover */
+  --transizione: all 0.3s ease;
+  
+  /* Border radius */
+  --raggio: 8px;
+  --raggio-lg: 16px;
+}
+
+
+/* ============================================================
+   2. RESET E BASE
+   
+   Il "reset" serve ad azzerare i margini e padding di default
+   che ogni browser applica in modo diverso. Così partiamo
+   da una base comune su tutti i browser.
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  /* box-sizing: border-box — fa sì che padding e border siano 
+     inclusi nelle dimensioni dell'elemento. Senza questo, un 
+     div largo 300px con padding 20px diventerebbe largo 340px. */
+}
+
+html {
+  scroll-behavior: smooth;
+  /* smooth: le ancore interne (#progetto, #catalogo) scorrono
+     dolcemente invece di saltare di scatto */
+}
+
+body {
+  font-family: var(--font-corpo);
+  color: var(--colore-scuro);
+  background-color: white;
+  line-height: 1.7;
+  /* line-height: interlinea. 1.7 è ottimale per leggibilità
+     di testi accademici. */
+}
+
+/* Padding-top per compensare la navbar fixed-top */
+body {
+  padding-top: 72px;
+  /* La navbar è "fixed" (incollata in cima) e copre il contenuto.
+     Questo padding sposta il body verso il basso per compensare. */
+}
+
+/* Titoli */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-titoli);
+  color: var(--colore-scuro);
+}
+
+/* Link — stile base */
+a {
+  color: var(--colore-primario);
+  text-decoration: none;
+  transition: var(--transizione);
+}
+
+a:hover {
+  color: var(--colore-secondario);
+}
+
+
+/* ============================================================
+   3. NAVBAR
+   ============================================================ */
+
+#mainNav {
+  background-color: rgba(44, 24, 16, 0.95);
+  /* rgba: rosso, verde, blu, opacità (0=trasparente, 1=pieno) */
+  backdrop-filter: blur(10px);
+  /* blur: effetto vetro smerigliato — molto moderno, funziona
+     sui browser più recenti */
+  border-bottom: 2px solid var(--colore-accento);
+  transition: var(--transizione);
+  padding: 12px 0;
+}
+
+/* Stato dopo lo scroll — la navbar diventa più densa */
+#mainNav.scrolled {
+  background-color: rgba(44, 24, 16, 0.98);
+  padding: 8px 0;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.navbar-brand {
+  font-family: var(--font-titoli);
+  font-size: 1.3rem;
+  color: var(--colore-accento) !important;
+  font-weight: 700;
+}
+
+/* !important sovrascrive gli stili Bootstrap. Da usare con parsimonia. */
+.nav-link {
+  color: rgba(253, 246, 236, 0.85) !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 0.5rem 1rem !important;
+  border-radius: var(--raggio);
+  transition: var(--transizione);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--colore-accento) !important;
+  background-color: rgba(212, 160, 23, 0.1);
+}
+
+
+/* ============================================================
+   4. HERO SECTION
+   ============================================================ */
+
+.hero-section {
+  min-height: 90vh;
+  /* vh = viewport height: 90% dell'altezza dello schermo */
+  background-image: url('../img/hero-bg.jpg');
+  background-size: cover;
+  /* cover: l'immagine copre tutto lo spazio senza distorcersi */
+  background-position: center;
+  background-attachment: fixed;
+  /* attachment: fixed = effetto parallax: la bg rimane ferma 
+     mentre la pagina scrolla */
+  display: flex;
+  align-items: center;
+  /* flex + align-items: center = centra verticalmente il contenuto */
+  position: relative;
+}
+
+.hero-overlay {
+  /* overlay: uno strato scuro semitrasparente sopra la foto,
+     per rendere il testo bianco leggibile */
+  position: absolute;
+  inset: 0; /* = top:0; right:0; bottom:0; left:0; */
+  background: linear-gradient(
+    135deg, 
+    rgba(44, 24, 16, 0.85) 0%, 
+    rgba(139, 69, 19, 0.7) 100%
+  );
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 80px 0;
+}
+
+.hero-kicker {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--colore-accento);
+  margin-bottom: var(--spazio-sm);
+  font-weight: 600;
+}
+
+.hero-title {
+  font-family: var(--font-titoli);
+  font-size: clamp(3rem, 8vw, 6rem);
+  /* clamp(min, preferred, max): dimensione fluida che si adatta allo schermo.
+     Su mobile sarà 3rem, su desktop fino a 6rem, mai oltre. */
+  color: white;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: var(--spazio-sm);
+}
+
+.hero-subtitle {
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  color: rgba(253, 246, 236, 0.9);
+  font-style: italic;
+  margin-bottom: var(--spazio-md);
+}
+
+.hero-description {
+  font-size: 1rem;
+  color: rgba(253, 246, 236, 0.8);
+  max-width: 600px;
+  margin: 0 auto var(--spazio-lg);
+  line-height: 1.8;
+}
+
+.hero-buttons .btn-primary {
+  background-color: var(--colore-primario);
+  border-color: var(--colore-primario);
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  border-radius: 4px;
+}
+
+.hero-buttons .btn-primary:hover {
+  background-color: var(--colore-secondario);
+  border-color: var(--colore-secondario);
+  transform: translateY(-2px);
+  /* translateY: sposta verticalmente di -2px = si alza leggermente */
+}
+
+.hero-buttons .btn-outline-light {
+  border-width: 2px;
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  border-radius: 4px;
+}
+
+.hero-buttons .btn-outline-light:hover {
+  transform: translateY(-2px);
+}
+
+
+/* ============================================================
+   5. SEZIONE STATISTICHE
+   ============================================================ */
+
+.stats-section {
+  background-color: var(--colore-chiaro);
+  border-bottom: 1px solid rgba(139, 69, 19, 0.15);
+}
+
+.stat-card {
+  padding: var(--spazio-md);
+}
+
+.stat-number {
+  font-family: var(--font-titoli);
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--colore-primario);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--colore-neutro);
+  font-weight: 600;
+}
+
+
+/* ============================================================
+   6. SECTION HEADER (riusabile per tutte le sezioni)
+   ============================================================ */
+
+.section-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--colore-primario);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--colore-accento);
+  padding-bottom: 4px;
+}
+
+.section-title {
+  font-family: var(--font-titoli);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--colore-scuro);
+  margin-bottom: var(--spazio-sm);
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--colore-neutro);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+
+/* ============================================================
+   7. SEZIONE PROGETTO
+   ============================================================ */
+
+.project-section {
+  background-color: white;
+}
+
+.project-text .lead {
+  font-size: 1.15rem;
+  color: var(--colore-scuro);
+  font-style: italic;
+  border-left: 4px solid var(--colore-accento);
+  padding-left: var(--spazio-md);
+  margin-bottom: var(--spazio-md);
+}
+
+.btn-xml {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--colore-primario);
+  border-radius: var(--raggio);
+  color: var(--colore-primario);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: var(--transizione);
+}
+
+.btn-xml:hover {
+  background-color: var(--colore-primario);
+  color: white;
+}
+
+/* Accordion FAIR personalizzato */
+.fair-accordion .accordion-item {
+  border: none;
+  border-bottom: 1px solid rgba(139, 69, 19, 0.15);
+  background: transparent;
+}
+
+.fair-accordion .accordion-button {
+  background-color: var(--colore-chiaro);
+  color: var(--colore-scuro);
+  font-weight: 600;
+  font-family: var(--font-titoli);
+  border-radius: var(--raggio) !important;
+  margin-bottom: 4px;
+}
+
+.fair-accordion .accordion-button:not(.collapsed) {
+  background-color: rgba(139, 69, 19, 0.1);
+  color: var(--colore-primario);
+  box-shadow: none;
+}
+
+.fair-accordion .accordion-button::after {
+  /* Sostituisce la freccia Bootstrap con una personalizzata */
+  filter: invert(40%) sepia(80%) saturate(400%) hue-rotate(340deg);
+}
+
+.fair-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background-color: var(--colore-accento);
+  color: white;
+  border-radius: 50%;
+  font-weight: 700;
+  margin-right: 12px;
+  font-family: var(--font-titoli);
+  font-size: 1.1rem;
+  flex-shrink: 0; /* non si restringe quando lo spazio è stretto */
+}
+
+.fair-accordion .accordion-body {
+  font-size: 0.9rem;
+  color: var(--colore-neutro);
+  padding: 1rem 1rem 1rem 3.5rem;
+  line-height: 1.7;
+}
+
+
+/* ============================================================
+   8. CARDS BORGHI
+   ============================================================ */
+
+.catalog-preview-section {
+  background-color: var(--colore-chiaro);
+}
+
+.borgo-card {
+  border: none;
+  border-radius: var(--raggio-lg);
+  overflow: hidden;
+  box-shadow: var(--ombra-card);
+  transition: var(--transizione);
+}
+
+.borgo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--ombra-hover);
+}
+
+.card-img-wrapper {
+  position: relative;
+  overflow: hidden;
+  height: 220px;
+}
+
+.card-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* object-fit: cover = l'immagine riempie il contenitore senza deformarsi,
+     tagliandosi se necessario (come background-size: cover) */
+  transition: transform 0.5s ease;
+}
+
+.borgo-card:hover .card-img-wrapper img {
+  transform: scale(1.05);
+  /* scale(1.05): zoom leggero sull'immagine al passaggio del mouse */
+}
+
+/* Badge di stato (abbandonato / rigenerazione / attivo) */
+.card-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-abbandonato {
+  background-color: rgba(192, 57, 43, 0.9);
+  color: white;
+}
+
+.badge-rigenerazione {
+  background-color: rgba(39, 174, 96, 0.9);
+  color: white;
+}
+
+.badge-attivo {
+  background-color: rgba(41, 128, 185, 0.9);
+  color: white;
+}
+
+.card-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.card-meta span {
+  font-size: 0.75rem;
+  color: var(--colore-neutro);
+  display: flex;
+  align-items: center;
+}
+
+.card-title {
+  font-family: var(--font-titoli);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--colore-scuro);
+  margin-bottom: 8px;
+}
+
+.card-text {
+  font-size: 0.9rem;
+  color: var(--colore-neutro);
+  line-height: 1.6;
+}
+
+.btn-borgo {
+  display: block;
+  padding: 0.6rem 1.2rem;
+  background-color: var(--colore-primario);
+  color: white;
+  border-radius: var(--raggio);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+  transition: var(--transizione);
+}
+
+.btn-borgo:hover {
+  background-color: var(--colore-secondario);
+  color: white;
+  transform: translateX(4px);
+}
+
+
+/* ============================================================
+   9. SEZIONE METODI DI NAVIGAZIONE
+   ============================================================ */
+
+.navigation-section {
+  background-color: white;
+}
+
+.nav-method-card {
+  padding: var(--spazio-md);
+  border: 1px solid rgba(139, 69, 19, 0.15);
+  border-radius: var(--raggio-lg);
+  height: 100%;
+  transition: var(--transizione);
+  background-color: white;
+}
+
+.nav-method-card:hover {
+  border-color: var(--colore-primario);
+  box-shadow: var(--ombra-card);
+  transform: translateY(-4px);
+}
+
+.nav-method-icon {
+  font-size: 2rem;
+  color: var(--colore-accento);
+  margin-bottom: var(--spazio-sm);
+}
+
+.nav-method-card h3 {
+  font-family: var(--font-titoli);
+  font-size: 1.1rem;
+  color: var(--colore-scuro);
+  margin-bottom: 8px;
+}
+
+.nav-method-card p {
+  font-size: 0.9rem;
+  color: var(--colore-neutro);
+  line-height: 1.6;
+  margin-bottom: var(--spazio-sm);
+}
+
+.nav-method-link {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--colore-primario);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.nav-method-link:hover {
+  color: var(--colore-secondario);
+}
+
+
+/* ============================================================
+   10. SEZIONE STANDARD
+   ============================================================ */
+
+.standards-section {
+  background-color: var(--colore-scuro);
+}
+
+.standards-section .section-title {
+  color: white;
+}
+
+.standards-section .section-subtitle {
+  color: rgba(253, 246, 236, 0.7);
+}
+
+.standards-section .section-label {
+  color: var(--colore-accento);
+  border-color: var(--colore-accento);
+}
+
+.standard-card {
+  background-color: rgba(255,255,255,0.05);
+  border: 1px solid rgba(212, 160, 23, 0.3);
+  border-radius: var(--raggio-lg);
+  padding: var(--spazio-md);
+  text-align: center;
+  transition: var(--transizione);
+  height: 100%;
+}
+
+.standard-card:hover {
+  background-color: rgba(212, 160, 23, 0.1);
+  border-color: var(--colore-accento);
+  transform: translateY(-4px);
+}
+
+.standard-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--colore-accento);
+  color: white;
+  font-weight: 700;
+  font-size: 1.2rem;
+  font-family: var(--font-titoli);
+  margin-bottom: var(--spazio-sm);
+}
+
+.standard-card h3 {
+  color: white;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.standard-card p {
+  color: rgba(253, 246, 236, 0.7);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: var(--spazio-sm);
+}
+
+.standard-link {
+  font-size: 0.85rem;
+  color: var(--colore-accento);
+  font-weight: 600;
+}
+
+.standard-link:hover {
+  color: white;
+}
+
+
+/* ============================================================
+   11. FOOTER
+   ============================================================ */
+
+.site-footer {
+  background-color: #1A0E08;
+  /* Ancora più scuro del colore-scuro: crea gerarchia visiva con la navbar */
+}
+
+.footer-title {
+  font-family: var(--font-titoli);
+  color: var(--colore-accento);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: var(--spazio-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.footer-text {
+  color: rgba(253, 246, 236, 0.7);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.footer-text a {
+  color: var(--colore-accento);
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: rgba(253, 246, 236, 0.65);
+  font-size: 0.9rem;
+  transition: var(--transizione);
+}
+
+.footer-links a:hover {
+  color: var(--colore-accento);
+  padding-left: 4px;
+}
+
+.footer-divider {
+  border-color: rgba(212, 160, 23, 0.2);
+}
+
+.footer-copy {
+  color: rgba(253, 246, 236, 0.4);
+  font-size: 0.8rem;
+}
+
+
+/* ============================================================
+   12. UTILITÀ RESPONSIVE
+   
+   @media: "media query" — regole CSS che si applicano solo 
+   a determinate dimensioni dello schermo.
+   max-width: 768px = schermi piccoli (tablet/mobile)
+   ============================================================ */
+
+@media (max-width: 768px) {
+  body {
+    padding-top: 65px;
+  }
+
+  .hero-section {
+    min-height: 70vh;
+    background-attachment: scroll; 
+    /* Il parallax si disattiva su mobile per motivi di performance */
+  }
+
+  .hero-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .stat-number {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .card-meta {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+
+/* ============================================================
+   CATALOGO — stili aggiuntivi
+   ============================================================ */
+
+/* Header pagine interne (non hero) */
+.page-header {
+  background-color: var(--colore-scuro);
+  background-image: linear-gradient(135deg, var(--colore-scuro) 60%, var(--colore-primario) 100%);
+  padding: 3rem 0 2rem;
+  border-bottom: 3px solid var(--colore-accento);
+}
+
+.breadcrumb {
+  background: transparent;
+  padding: 0;
+  margin-bottom: 1rem;
+}
+
+.breadcrumb-item a { color: var(--colore-accento); }
+.breadcrumb-item.active { color: rgba(253,246,236,0.6); }
+.breadcrumb-item + .breadcrumb-item::before { color: rgba(253,246,236,0.4); }
+
+.page-title {
+  font-family: var(--font-titoli);
+  color: white;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+  color: rgba(253,246,236,0.7);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+}
+
+/* Barra filtri */
+.filters-section { background: var(--colore-chiaro); border-bottom: 1px solid rgba(139,69,19,0.15); }
+
+.filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-end;
+}
+
+.filter-group { display: flex; flex-direction: column; gap: 6px; }
+.filter-search { flex: 1; min-width: 200px; }
+
+.filter-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--colore-neutro);
+}
+
+.search-input {
+  border: 2px solid transparent;
+  border-radius: var(--raggio);
+  padding: 0.5rem 1rem;
+  font-family: var(--font-corpo);
+  transition: var(--transizione);
+}
+
+.search-input:focus {
+  border-color: var(--colore-primario);
+  box-shadow: 0 0 0 3px rgba(139,69,19,0.1);
+}
+
+.filter-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.filter-btn {
+  padding: 0.35rem 0.9rem;
+  border: 2px solid rgba(139,69,19,0.25);
+  border-radius: 20px;
+  background: white;
+  color: var(--colore-neutro);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transizione);
+}
+
+.filter-btn:hover { border-color: var(--colore-primario); color: var(--colore-primario); }
+
+.filter-btn.active {
+  background-color: var(--colore-primario);
+  border-color: var(--colore-primario);
+  color: white;
+}
+
+.sort-select {
+  border: 2px solid rgba(139,69,19,0.25);
+  border-radius: var(--raggio);
+  font-size: 0.85rem;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+}
+
+.results-count { font-size: 0.85rem; color: var(--colore-neutro); }
+
+/* Mappa */
+.map-section { background: var(--colore-scuro); }
+.map-header { padding: 1.5rem 0 1rem; }
+.map-title { font-family: var(--font-titoli); color: white; font-size: 1.4rem; margin: 0; }
+.map-subtitle { color: rgba(253,246,236,0.6); font-size: 0.85rem; margin: 0.25rem 0 0; }
+
+/* Popup Leaflet personalizzato */
+.mappa-popup h4 { font-family: var(--font-titoli); font-size: 1rem; margin: 0 0 6px; color: var(--colore-scuro); }
+.popup-stato { display: inline-block; padding: 2px 8px; border-radius: 10px; color: white; font-size: 0.7rem; font-weight: 700; margin-bottom: 6px; }
+.mappa-popup p { font-size: 0.82rem; color: var(--colore-neutro); margin: 6px 0; line-height: 1.5; }
+.popup-link { font-size: 0.8rem; font-weight: 700; color: var(--colore-primario); }
+
+/* Legenda mappa */
+.mappa-legenda {
+  background: white;
+  padding: 10px 14px;
+  border-radius: var(--raggio);
+  font-size: 0.8rem;
+  box-shadow: var(--ombra-card);
+  line-height: 1.8;
+}
+.mappa-legenda strong { display: block; margin-bottom: 4px; color: var(--colore-scuro); }
+.mappa-legenda span {
+  display: inline-block;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* Cards aggiuntive per catalogo */
+.card-type-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(0,0,0,0.65);
+  color: white;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.card-main-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--colore-accento);
+  color: white;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.card-subjects { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+
+.subject-tag {
+  background: rgba(139,69,19,0.08);
+  color: var(--colore-primario);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid rgba(139,69,19,0.2);
+}
+
+.btn-borgo-outline {
+  display: block;
+  padding: 0.6rem 1.2rem;
+  border: 2px solid var(--colore-primario);
+  color: var(--colore-primario);
+  border-radius: var(--raggio);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+  transition: var(--transizione);
+}
+.btn-borgo-outline:hover { background: var(--colore-primario); color: white; }
+
+/* Nessun risultato */
+.no-results {
+  text-align: center;
+  padding: 3rem;
+  color: var(--colore-neutro);
+}
+.no-results i { font-size: 3rem; display: block; margin-bottom: 1rem; opacity: 0.4; }
+
+
+/* ============================================================
+   BORGO.HTML — stili della scheda analitica
+   ============================================================ */
+
+/* Carousel */
+.carousel-img {
+  height: 420px;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+  /* object-fit: cover = l'immagine riempie lo spazio
+     senza deformarsi, tagliandosi se necessario */
+  border-radius: var(--raggio-lg);
+}
+
+/* Titoli delle sezioni dentro borgo.html */
+.section-title-item {
+  font-family: var(--font-titoli);
+  font-size: 1.4rem;
+  color: var(--colore-scuro);
+  border-bottom: 2px solid var(--colore-accento);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+/* Nota sotto il titolo metadati */
+.metadata-note {
+  font-size: 0.85rem;
+  color: var(--colore-neutro);
+  margin-bottom: 1rem;
+}
+
+/* Tabella metadati */
+.metadata-table {
+  font-size: 0.9rem;
+}
+
+.metadata-table thead th {
+  background-color: var(--colore-scuro);
+  color: white;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metadata-table tbody tr:hover {
+  background-color: rgba(139, 69, 19, 0.05);
+}
+
+/* Link soggetti LCSH nella tabella */
+.subject-link {
+  display: inline-block;
+  color: var(--colore-primario);
+  font-size: 0.85rem;
+  margin-bottom: 3px;
+}
+
+/* Link vocabolari controllati (GeoNames ecc.) */
+.authority-link {
+  color: var(--colore-primario);
+  font-weight: 600;
+}
+
+/* Descrizione storica */
+.item-description p {
+  line-height: 1.8;
+  margin-bottom: 1rem;
+  color: var(--colore-scuro);
+}
+
+/* Box link al file TEI */
+.tei-link-box {
+  background-color: var(--colore-chiaro);
+  border-left: 4px solid var(--colore-accento);
+  padding: 1rem 1.2rem;
+  border-radius: 0 var(--raggio) var(--raggio) 0;
+  font-size: 0.9rem;
+}
+
+.tei-link-box a {
+  color: var(--colore-primario);
+  font-weight: 700;
+}
+
+/* Card link esterni */
+.external-link-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(139, 69, 19, 0.2);
+  border-radius: var(--raggio);
+  color: var(--colore-scuro);
+  transition: var(--transizione);
+  text-decoration: none;
+}
+
+.external-link-card:hover {
+  border-color: var(--colore-primario);
+  background-color: rgba(139, 69, 19, 0.04);
+  color: var(--colore-primario);
+  transform: translateX(4px);
+}
+
+.xml-link-card {
+  border-color: var(--colore-accento);
+  background-color: rgba(212, 160, 23, 0.05);
+}
+
+.ext-link-icon {
+  font-size: 1.5rem;
+  color: var(--colore-primario);
+  flex-shrink: 0;
+}
+
+.ext-link-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+}
+
+.ext-link-text strong {
+  font-size: 0.9rem;
+}
+
+.ext-link-text span {
+  color: var(--colore-neutro);
+  font-size: 0.8rem;
+}
+
+/* ASIDE */
+.aside-box {
+  background-color: var(--colore-chiaro);
+  border: 1px solid rgba(139, 69, 19, 0.15);
+  border-radius: var(--raggio-lg);
+  padding: 1.2rem;
+}
+
+.aside-title {
+  font-family: var(--font-titoli);
+  font-size: 1rem;
+  color: var(--colore-scuro);
+  border-bottom: 2px solid var(--colore-accento);
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.8rem;
+  font-weight: 700;
+}
+
+.aside-text {
+  font-size: 0.85rem;
+  color: var(--colore-neutro);
+  margin-bottom: 0.8rem;
+}
+
+/* Bottoni file XML nell'aside */
+.btn-xml-aside {
+  display: block;
+  padding: 0.6rem 1rem;
+  background-color: white;
+  border: 1px solid var(--colore-primario);
+  border-radius: var(--raggio);
+  color: var(--colore-primario);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  transition: var(--transizione);
+  text-decoration: none;
+}
+
+.btn-xml-aside:hover {
+  background-color: var(--colore-primario);
+  color: white;
+}
+
+.btn-xml-aside small {
+  font-weight: 400;
+  opacity: 0.8;
+  font-size: 0.75rem;
+}
+
+/* Vocabolari controllati nell'aside */
+.vocab-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+  font-size: 0.82rem;
+}
+
+.vocab-badge {
+  background-color: var(--colore-primario);
+  color: white;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.vocab-text a {
+  color: var(--colore-primario);
+  font-size: 0.82rem;
+}
+
+/* Item correlati nell'aside */
+.related-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.related-item img {
+  width: 60px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: var(--raggio);
+  flex-shrink: 0;
+}
+
+.related-item-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.82rem;
+}
+
+.related-item-text strong {
+  color: var(--colore-scuro);
+  font-size: 0.88rem;
+}
+
+.related-item-text span {
+  color: var(--colore-neutro);
+  font-size: 0.78rem;
+}
+
+.related-item-text a {
+  color: var(--colore-primario);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* Standard badge nell'aside */
+.standard-badge-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  font-size: 0.85rem;
+}
+
+.std-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--colore-accento);
+  color: white;
+  font-weight: 700;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+
+/* ============================================================
+   DATI.HTML — stili pagina dati strutturati
+   ============================================================ */
+
+/* Box informativi vocabolari controllati */
+.vocab-info-card {
+  background: var(--colore-chiaro);
+  border: 1px solid rgba(139,69,19,0.15);
+  border-radius: var(--raggio-lg);
+  padding: 1.5rem;
+  height: 100%;
+  text-align: center;
+}
+
+.vocab-info-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--colore-primario);
+  color: white;
+  font-weight: 700;
+  font-size: 1.3rem;
+  font-family: var(--font-titoli);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.8rem;
+}
+
+.vocab-info-card h3 {
+  font-size: 1rem;
+  font-family: var(--font-titoli);
+  color: var(--colore-scuro);
+  margin-bottom: 0.5rem;
+}
+
+.vocab-info-card p {
+  font-size: 0.85rem;
+  color: var(--colore-neutro);
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+
+.vocab-info-card a {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--colore-primario);
+}
+
+/* Barra ricerca tabella */
+.table-search-wrapper {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+}
+
+.table-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--colore-neutro);
+}
+
+.table-search-input {
+  padding-left: 36px;
+  border: 2px solid rgba(139,69,19,0.2);
+  border-radius: var(--raggio);
+}
+
+.table-search-input:focus {
+  border-color: var(--colore-primario);
+  box-shadow: 0 0 0 3px rgba(139,69,19,0.1);
+}
+
+/* Pulsante export CSV */
+.btn-export {
+  background: var(--colore-primario);
+  color: white;
+  border: none;
+  border-radius: var(--raggio);
+  padding: 0.5rem 1.2rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: var(--transizione);
+}
+
+.btn-export:hover {
+  background: var(--colore-secondario);
+  color: white;
+}
+
+.table-counter {
+  font-size: 0.85rem;
+  color: var(--colore-neutro);
+  margin: 0;
+}
+
+/* La tabella dei dati */
+.dati-table {
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.dati-table thead th {
+  background: var(--colore-scuro);
+  color: white;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  vertical-align: middle;
+  border-color: rgba(255,255,255,0.1);
+}
+
+.dati-table tbody tr:hover {
+  background: rgba(139,69,19,0.04);
+}
+
+/* Badge tipo risorsa */
+.type-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.type-image   { background: rgba(41,128,185,0.12); color: #2980B9; }
+.type-video   { background: rgba(142,68,173,0.12); color: #8E44AD; }
+.type-audio   { background: rgba(39,174,96,0.12);  color: #27AE60; }
+.type-testo   { background: rgba(212,160,23,0.15); color: #B7860B; }
+.type-cartografia { background: rgba(231,76,60,0.12); color: #C0392B; }
+
+/* Badge stato */
+.stato-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stato-abbandonato  { background: rgba(192,57,43,0.12); color: #C0392B; }
+.stato-rigenerazione { background: rgba(39,174,96,0.12); color: #27AE60; }
+.stato-attivo { background: rgba(41,128,185,0.12); color: #2980B9; }
+
+/* Link record di autorità nella tabella */
+.authority-link-table {
+  color: var(--colore-primario);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.authority-link-table:hover { color: var(--colore-secondario); }
+
+/* Link licenza */
+.license-link {
+  font-size: 0.78rem;
+  color: var(--colore-neutro);
+  font-weight: 600;
+}
+
+/* Pulsante scheda */
+.btn-scheda {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(139,69,19,0.08);
+  color: var(--colore-primario);
+  font-size: 1.1rem;
+  transition: var(--transizione);
+}
+
+.btn-scheda:hover {
+  background: var(--colore-primario);
+  color: white;
+}
+
+/* Note metodologiche */
+.note-section .section-title-item {
+  margin-bottom: 1.5rem;
+}
+
+.nota-card {
+  background: var(--colore-chiaro);
+  border-left: 4px solid var(--colore-accento);
+  border-radius: 0 var(--raggio) var(--raggio) 0;
+  padding: 1.2rem;
+  height: 100%;
+}
+
+.nota-card h4 {
+  font-family: var(--font-titoli);
+  font-size: 0.95rem;
+  color: var(--colore-scuro);
+  margin-bottom: 0.6rem;
+}
+
+.nota-card p {
+  font-size: 0.85rem;
+  color: var(--colore-neutro);
+  line-height: 1.6;
+  margin: 0;
+}

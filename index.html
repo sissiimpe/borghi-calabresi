@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+
+<html lang="it">
+
+<head>
+
+  
+  <meta charset="UTF-8">
+
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  
+  <title>Borghi calabresi tra abbandono, memoria e rigenerazione</title>
+
+  
+
+  <meta name="DC.title"
+        content="Borghi calabresi tra abbandono, memoria e rigenerazione.
+                 Archivio digitale del patrimonio culturale territoriale">
+
+  
+  <meta name="DC.creator" content="Sissi Imperatrice">
+
+  
+  <meta name="DC.subject"
+        content="Borghi abbandonati; Patrimonio culturale; Calabria;
+                 Memoria territoriale; Rigenerazione urbana">
+
+  
+  <meta name="DC.description"
+        content="Archivio digitale dedicato ai borghi calabresi abbandonati
+                 o a rischio abbandono. Il progetto raccoglie risorse eterogenee
+                 (fotografie, video, audio, testi) descritte attraverso standard
+                 internazionali (Dublin Core, TEI) seguendo i principi FAIR.">
+
+  <meta name="DC.publisher"
+        content="Università di Bologna — Corso di Informatica Umanistica">
+
+  <meta name="DC.date" content="2025">
+
+  <meta name="DC.type" content="Collection">
+
+  <meta name="DC.format" content="text/html">
+
+  <meta name="DC.language" content="it">
+
+  
+  <meta name="DC.rights"
+        content="CC BY-NC 4.0 — https://creativecommons.org/licenses/by-nc/4.0/">
+
+  <meta name="DC.coverage" content="Calabria, Italia; secoli XX-XXI">
+
+  <!-- ============================================================
+       FINE METADATI DUBLIN CORE
+       ============================================================ -->
+
+  
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+  
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Serif+4:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+  
+  <link rel="stylesheet" href="css/style.css">
+
+</head>
+<!-- Fine head -->
+
+<body>
+
+  
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+    <div class="container">
+    
+
+      
+      <a class="navbar-brand" href="index.html">
+        
+        <i class="bi bi-geo-alt-fill me-2"></i>Borghi Calabresi
+      </a>
+
+      
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+              aria-controls="navbarNav"
+              aria-expanded="false"
+              aria-label="Apri menu di navigazione">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      
+      <div class="collapse navbar-collapse" id="navbarNav">
+
+        
+        <ul class="navbar-nav ms-auto">
+
+          
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">
+              <i class="bi bi-house-fill me-1"></i>Home
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="catalogo.html">
+              <i class="bi bi-grid-fill me-1"></i>Catalogo
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="borgo.html">
+              <i class="bi bi-file-earmark-text-fill me-1"></i>Scheda Item
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="dati.html">
+              <i class="bi bi-table me-1"></i>Dati
+            </a>
+          </li>
+
+          <li class="nav-item">
+            
+            <a class="nav-link" href="#progetto">
+              <i class="bi bi-info-circle-fill me-1"></i>Il Progetto
+            </a>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- Fine Navbar -->
+
+  
+  <header class="hero-section">
+  
+
+    
+    <div class="hero-overlay">
+      <div class="container text-center">
+      
+
+        
+        <p class="hero-kicker">
+          Archivio digitale del patrimonio culturale territoriale
+        </p>
+
+        
+        <h1 class="hero-title">Borghi Calabresi</h1>
+
+        
+        <p class="hero-subtitle">Tra abbandono, memoria e rigenerazione</p>
+
+        
+        <p class="hero-description">
+          Una collezione digitale di risorse eterogenee — fotografie, video,
+          documenti, testimonianze orali — che documentano il patrimonio
+          culturale dei borghi abbandonati della Calabria.
+        </p>
+
+        
+        <div class="hero-buttons">
+
+          
+          <a href="catalogo.html" class="btn btn-primary btn-lg me-3">
+            <i class="bi bi-grid-fill me-2"></i>Esplora il catalogo
+          </a>
+
+          
+          <a href="#progetto" class="btn btn-outline-light btn-lg">
+            <i class="bi bi-info-circle me-2"></i>Scopri il progetto
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- Fine Header/Hero -->
+
+  
+  <main>
+
+    
+    <section class="stats-section py-5">
+      <div class="container">
+
+        
+        <div class="row text-center g-4">
+
+          
+          <div class="col-6 col-md-3">
+            <div class="stat-card">
+              <div class="stat-number">10</div>
+              <div class="stat-label">Borghi documentati</div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="stat-card">
+              <div class="stat-number">4</div>
+              <div class="stat-label">Tipologie di risorse</div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="stat-card">
+              <div class="stat-number">3</div>
+              <div class="stat-label">Standard descrittivi</div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="stat-card">
+              <div class="stat-number">FAIR</div>
+              <div class="stat-label">Principi adottati</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- Fine sezione statistiche -->
+
+    
+    <section class="project-section py-5" id="progetto">
+      <div class="container">
+
+        
+        <div class="section-header text-center mb-5">
+          
+          <span class="section-label">Chi siamo</span>
+          <h2 class="section-title">Il Progetto</h2>
+          <p class="section-subtitle">
+            Un archivio digitale per preservare la memoria
+            dei borghi abbandonati della Calabria
+          </p>
+        </div>
+
+        
+        <div class="row align-items-center g-5">
+
+          
+          <div class="col-lg-6">
+
+            
+            <article class="project-text">
+
+              
+              <p class="lead">
+                La Calabria conserva un patrimonio di borghi abbandonati
+                unico al mondo: villaggi svuotati da frane, terremoti e
+                spopolamento che custodiscono secoli di storia, architettura
+                e memoria.
+              </p>
+
+              <p>
+                Questo archivio digitale nasce per documentare, descrivere
+                e rendere accessibile questo patrimonio applicando i principi
+                e gli strumenti delle <strong>Digital Humanities</strong>:
+                metadatazione strutturata secondo standard internazionali
+                (Dublin Core, TEI), navigazione multipla e interoperabilità
+                dei dati secondo i principi <strong>FAIR</strong>.
+              </p>
+
+              
+              <p>
+                Ogni borgo è trattato come un <em>item</em> — un oggetto
+                digitale composto di dato e metadati — collegato a vocabolari
+                controllati internazionali (VIAF, GeoNames, LCSH).
+              </p>
+
+              
+              <div class="mt-4">
+                <a href="xml/metadata.xml" class="btn-xml me-3" target="_blank" rel="noopener">
+                  <i class="bi bi-file-code me-1"></i>XML Dublin Core
+                </a>
+                <a href="xml/tei.xml" class="btn-xml" target="_blank" rel="noopener">
+                  <i class="bi bi-file-code me-1"></i>XML TEI
+                </a>
+              </div>
+
+            </article>
+          </div>
+          
+
+          
+          <div class="col-lg-6">
+
+            
+            <div class="accordion accordion-flush fair-accordion"
+                 id="accordionFAIR">
+
+              <!-- PANNELLO F — Findable -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button"
+                          data-bs-toggle="collapse"
+                          data-bs-target="#collapseF"
+                          aria-expanded="true">
+                    
+                    <span class="fair-letter">F</span> Findable — Trovabile
+                  </button>
+                </h3>
+                
+                <div id="collapseF" class="accordion-collapse collapse show"
+                     data-bs-parent="#accordionFAIR">
+                  <div class="accordion-body">
+                    Ogni item ha metadati Dublin Core e un identificatore
+                    univoco. I metadati sono nel <code>&lt;head&gt;</code>
+                    di ogni pagina per essere indicizzati dai motori di ricerca.
+                  </div>
+                </div>
+              </div>
+
+              <!-- PANNELLO A — Accessible -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button"
+                          data-bs-toggle="collapse"
+                          data-bs-target="#collapseA">
+                    <span class="fair-letter">A</span> Accessible — Accessibile
+                  </button>
+                </h3>
+                
+                <div id="collapseA" class="accordion-collapse collapse"
+                     data-bs-parent="#accordionFAIR">
+                  <div class="accordion-body">
+                    Il sito è pubblico su GitHub Pages senza barriere.
+                    I dati sono disponibili in formati aperti (HTML, XML)
+                    con licenza Creative Commons BY-NC 4.0.
+                  </div>
+                </div>
+              </div>
+
+              <!-- PANNELLO I — Interoperable -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button"
+                          data-bs-toggle="collapse"
+                          data-bs-target="#collapseI">
+                    <span class="fair-letter">I</span> Interoperable — Interoperabile
+                  </button>
+                </h3>
+                <div id="collapseI" class="accordion-collapse collapse"
+                     data-bs-parent="#accordionFAIR">
+                  <div class="accordion-body">
+                    I metadati seguono Dublin Core (standard internazionale).
+                    I testi sono in TEI. I record sono riconciliati con
+                    VIAF, GeoNames e LCSH.
+                  </div>
+                </div>
+              </div>
+
+              <!-- PANNELLO R — Reusable -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button"
+                          data-bs-toggle="collapse"
+                          data-bs-target="#collapseR">
+                    <span class="fair-letter">R</span> Reusable — Riusabile
+                  </button>
+                </h3>
+                <div id="collapseR" class="accordion-collapse collapse"
+                     data-bs-parent="#accordionFAIR">
+                  <div class="accordion-body">
+                    I file XML (DC e TEI) sono scaricabili e linkati
+                    da ogni scheda item. La licenza aperta permette
+                    il riuso per scopi non commerciali con attribuzione.
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <!-- Fine Accordion FAIR -->
+
+          </div>
+          
+
+        </div>
+        <!-- Fine row -->
+
+      </div>
+    </section>
+    <!-- Fine sezione Progetto -->
+
+    
+    <section class="catalog-preview-section py-5" id="catalogo-anteprima">
+      <div class="container">
+
+        <div class="section-header text-center mb-5">
+          <span class="section-label">La Collezione</span>
+          <h2 class="section-title">Borghi in evidenza</h2>
+          <p class="section-subtitle">
+            Una selezione dalla collezione.
+            Esplora il catalogo completo per navigare tutti i borghi.
+          </p>
+        </div>
+
+        
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-5">
+
+          <!-- CARD 1: Pentedattilo -->
+          <div class="col">
+            <div class="card borgo-card h-100">
+            
+
+              <div class="card-img-wrapper">
+                
+                <img src="img/Pentedattilo.jpg"
+                     class="card-img-top"
+                     alt="Veduta del borgo medievale di Pentedattilo sulla roccia a forma di mano"
+                     onerror="this.src='img/placeholder.svg'">
+
+                <!-- Badge colorato che indica lo stato del borgo -->
+                <span class="card-badge badge-abbandonato">Abbandonato</span>
+              </div>
+
+              <div class="card-body">
+                <!-- Metadati visibili: luogo e tipo di risorsa -->
+                <div class="card-meta">
+                  <span><i class="bi bi-geo-alt me-1"></i>Reggio Calabria</span>
+                  <span><i class="bi bi-image me-1"></i>Fotografia</span>
+                </div>
+
+                <!-- h3 = titolo di terzo livello (dopo h1 dell'hero
+                     e h2 del titolo sezione) -->
+                <h3 class="card-title">Pentedattilo</h3>
+
+                <p class="card-text">
+                  Borgo medievale arroccato su una roccia a forma di mano,
+                  abbandonato dopo il terremoto del 1783. Uno dei borghi
+                  più fotografati d'Italia.
+                </p>
+              </div>
+
+              <div class="card-footer bg-transparent border-0">
+                
+                <a href="borgo.html" class="btn btn-borgo w-100" rel="item">
+                  <i class="bi bi-arrow-right-circle me-2"></i>Vedi la scheda
+                </a>
+              </div>
+
+            </div>
+          </div>
+          <!-- Fine Card Pentedattilo -->
+
+          <!-- CARD 2: Roghudi Vecchio -->
+          <div class="col">
+            <div class="card borgo-card h-100">
+              <div class="card-img-wrapper">
+                <img src="img/Roghudi.jpg"
+                     class="card-img-top"
+                     alt="Panoramica di Roghudi Vecchio sul torrente Amendolea in Aspromonte"
+                     onerror="this.src='img/placeholder.svg'">
+                <span class="card-badge badge-abbandonato">Abbandonato</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span><i class="bi bi-geo-alt me-1"></i>Reggio Calabria</span>
+                  <span><i class="bi bi-camera-video me-1"></i>Video</span>
+                </div>
+                <h3 class="card-title">Roghudi Vecchio</h3>
+                <p class="card-text">
+                  Abitato grecanico dell'Aspromonte, evacuato nel 1971.
+                  La comunità conserva la lingua greco-calabra
+                  e tradizioni millenarie.
+                </p>
+              </div>
+              <div class="card-footer bg-transparent border-0">
+                <a href="catalogo.html" class="btn btn-borgo w-100" rel="item">
+                  <i class="bi bi-arrow-right-circle me-2"></i>Vedi la scheda
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 3: Galatro -->
+          <div class="col">
+            <div class="card borgo-card h-100">
+              <div class="card-img-wrapper">
+                <img src="img/Galatro.jpg"
+                     class="card-img-top"
+                     alt="Il borgo di Galatro oggetto di progetti di rigenerazione culturale"
+                     onerror="this.src='img/placeholder.svg'">
+                <span class="card-badge badge-rigenerazione">In rigenerazione</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span><i class="bi bi-geo-alt me-1"></i>Reggio Calabria</span>
+                  <span><i class="bi bi-file-text me-1"></i>Testo</span>
+                </div>
+                <h3 class="card-title">Galatro</h3>
+                <p class="card-text">
+                  Borgo calabrese oggetto di progetti di rigenerazione
+                  culturale. Un modello virtuoso di recupero
+                  del patrimonio territoriale.
+                </p>
+              </div>
+              <div class="card-footer bg-transparent border-0">
+                <a href="catalogo.html" class="btn btn-borgo w-100" rel="item">
+                  <i class="bi bi-arrow-right-circle me-2"></i>Vedi la scheda
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <!-- Fine griglia card -->
+
+        <!-- Link al catalogo completo -->
+        <div class="text-center">
+          <a href="catalogo.html" class="btn btn-outline-primary btn-lg">
+            <i class="bi bi-grid me-2"></i>Vai al catalogo completo (10 borghi)
+          </a>
+        </div>
+
+      </div>
+    </section>
+    <!-- Fine sezione anteprima catalogo -->
+
+    
+    <section class="navigation-section py-5" id="navigazione">
+      <div class="container">
+
+        <div class="section-header text-center mb-5">
+          <span class="section-label">Come esplorare</span>
+          <h2 class="section-title">Metodi di accesso alla collezione</h2>
+        </div>
+
+        <div class="row g-4">
+
+          <div class="col-md-6 col-lg-4">
+            <div class="nav-method-card">
+              <div class="nav-method-icon"><i class="bi bi-map"></i></div>
+              <h3>Navigazione geografica</h3>
+              <p>Esplora i borghi su mappa interattiva (Leaflet).
+                 Clicca su un marker per aprire la scheda.</p>
+              <a href="catalogo.html#mappa" class="nav-method-link">Apri la mappa →</a>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="nav-method-card">
+              <div class="nav-method-icon"><i class="bi bi-tags"></i></div>
+              <h3>Navigazione tematica</h3>
+              <p>Filtra per stato del borgo: abbandonato,
+                 in rigenerazione, attivo.</p>
+              <a href="catalogo.html#filtri" class="nav-method-link">Usa i filtri →</a>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="nav-method-card">
+              <div class="nav-method-icon"><i class="bi bi-sort-alpha-down"></i></div>
+              <h3>Navigazione alfabetica</h3>
+              <p>Sfoglia i borghi in ordine alfabetico per nome.</p>
+              <a href="catalogo.html" class="nav-method-link">Ordina A-Z →</a>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="nav-method-card">
+              <div class="nav-method-icon"><i class="bi bi-camera"></i></div>
+              <h3>Per tipologia</h3>
+              <p>Filtra per tipo di risorsa: fotografia, video,
+                 audio, testo, cartografia.</p>
+              <a href="catalogo.html#filtri" class="nav-method-link">Filtra per tipo →</a>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="nav-method-card">
+              <div class="nav-method-icon"><i class="bi bi-search"></i></div>
+              <h3>Ricerca libera</h3>
+              <p>Cerca per nome, luogo o parola chiave
+                 (navigazione google-like).</p>
+              <a href="catalogo.html" class="nav-method-link">Cerca →</a>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="nav-method-card">
+              <div class="nav-method-icon"><i class="bi bi-table"></i></div>
+              <h3>Dati strutturati</h3>
+              <p>Tabella completa con metadati e record
+                 di autorità (VIAF, GeoNames, LCSH).</p>
+              <a href="dati.html" class="nav-method-link">Vai ai dati →</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- Fine sezione navigazione -->
+
+  </main>
+  <!-- Fine main -->
+
+  <!-- ============================================================
+       FOOTER
+       <footer> = tag semantico per il piè di pagina.
+       Contiene: credits, licenza, link utili, info progetto.
+       ============================================================ -->
+  <footer class="site-footer py-5">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- Colonna 1: info progetto -->
+        <div class="col-lg-4">
+          <h4 class="footer-title">Borghi Calabresi</h4>
+          <p class="footer-text">
+            Archivio digitale del patrimonio culturale territoriale calabrese.
+            Progetto realizzato per il corso di Informatica Umanistica.
+          </p>
+          <p class="footer-text">
+            Licenza:
+            <a href="https://creativecommons.org/licenses/by-nc/4.0/"
+               target="_blank" rel="noopener">CC BY-NC 4.0</a>
+          </p>
+        </div>
+
+        <!-- Colonna 2: navigazione rapida -->
+        <div class="col-lg-2 col-md-4">
+          <h4 class="footer-title">Navigazione</h4>
+          
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalogo.html">Catalogo</a></li>
+            <li><a href="borgo.html">Scheda Item</a></li>
+            <li><a href="dati.html">Dati</a></li>
+          </ul>
+        </div>
+
+        <!-- Colonna 3: risorse esterne -->
+        <div class="col-lg-3 col-md-4">
+          <h4 class="footer-title">Risorse esterne</h4>
+          <ul class="footer-links">
+            
+            <li><a href="https://www.dublincore.org/" target="_blank" rel="noopener">Dublin Core ↗</a></li>
+            <li><a href="https://www.tei-c.org/" target="_blank" rel="noopener">TEI-C ↗</a></li>
+            <li><a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames ↗</a></li>
+            <li><a href="https://viaf.org/" target="_blank" rel="noopener">VIAF ↗</a></li>
+            <li><a href="https://europeana.eu/" target="_blank" rel="noopener">Europeana ↗</a></li>
+          </ul>
+        </div>
+
+        <!-- Colonna 4: file dati scaricabili -->
+        <div class="col-lg-3 col-md-4">
+          <h4 class="footer-title">File dati</h4>
+          <ul class="footer-links">
+            <li>
+              <a href="xml/metadata.xml" target="_blank">
+                <i class="bi bi-file-code me-1"></i>XML Dublin Core
+              </a>
+            </li>
+            <li>
+              <a href="xml/tei.xml" target="_blank">
+                <i class="bi bi-file-code me-1"></i>XML TEI
+              </a>
+            </li>
+          </ul>
+
+        </div>
+
+      </div>
+
+      <!-- Linea divisoria orizzontale -->
+      <hr class="footer-divider mt-4">
+
+      <div class="row">
+        <div class="col text-center">
+          <small class="footer-copy">
+            Realizzato con HTML5, Bootstrap 5, Leaflet,
+            Dublin Core e TEI — Pubblicato su GitHub Pages
+          </small>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+  <!-- Fine Footer -->
+
+  
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Script per la navbar: cambia colore quando si scrolla -->
+  <script>
+    /*
+      window.addEventListener('scroll', ...) = ascolta l'evento
+      di scroll della pagina. Ogni volta che l'utente scrolla,
+      esegue la funzione qui dentro.
+
+      window.scrollY = quanti pixel ha scrollato l'utente.
+      Se ha scrollato più di 50px, aggiungiamo la classe 'scrolled'
+      alla navbar. La classe 'scrolled' è definita in style.css
+      e cambia il colore di sfondo della navbar.
+
+      ALL'ORALE dì:
+      "Ho aggiunto un piccolo script JavaScript che modifica
+      la classe CSS della navbar in base alla posizione di scroll,
+      creando un effetto visivo che migliora l'esperienza utente."
+    */
+    window.addEventListener('scroll', function() {
+      var navbar = document.getElementById('mainNav');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
+
+</body>
+<!-- Fine body -->
+
+</html>
+<!-- Fine documento HTML -->

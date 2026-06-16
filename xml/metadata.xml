@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<metadata
+  xmlns:dc="http://purl.org/dc/elements/1.1/"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://purl.org/dc/elements/1.1/
+                      http://dublincore.org/schemas/xmls/qdc/dc.xsd">
+
+  <!--
+    dc:title — Titolo della risorsa
+    È il nome con cui l'item è identificato nella collezione.
+  -->
+  <dc:title>
+    Pentedattilo. Veduta del borgo medievale abbandonato
+  </dc:title>
+
+  
+  <dc:creator>Autore non identificato</dc:creator>
+
+  
+  <dc:subject>
+    Ghost towns -- Italy -- Calabria
+  </dc:subject>
+  <dc:subject xsi:type="dcterms:URI">
+    https://id.loc.gov/authorities/subjects/sh85055089.html
+  </dc:subject>
+
+  <dc:subject>
+    Cultural property -- Protection -- Italy
+  </dc:subject>
+  <dc:subject xsi:type="dcterms:URI">
+    https://id.loc.gov/authorities/subjects/sh85034796.html
+  </dc:subject>
+
+  <dc:subject>Borghi abbandonati</dc:subject>
+  <dc:subject>Patrimonio culturale calabrese</dc:subject>
+  <dc:subject>Terremoto del 1783</dc:subject>
+
+  
+  <dc:description>
+    Fotografia del borgo medievale abbandonato di Pentedattilo,
+    situato su una roccia a forma di mano (dal greco pénte dáktyla,
+    cinque dita) nel comune di Melito di Porto Salvo, provincia di
+    Reggio Calabria, Calabria, Italia. Il borgo fu fondato intorno
+    all'XI secolo e abbandonato in seguito al terremoto del 5 febbraio
+    1783 che devastò la Calabria meridionale.
+  </dc:description>
+
+  <!--
+    dc:publisher — Chi pubblica questa scheda/risorsa
+  -->
+  <dc:publisher>
+    Archivio digitale Borghi Calabresi.
+    Università di Bologna, Corso di Informatica Umanistica.
+  </dc:publisher>
+
+  <!--
+    dc:contributor — Contributori secondari (se presenti)
+  -->
+  <dc:contributor>
+    Comune di Melito di Porto Salvo (RC)
+  </dc:contributor>
+
+  
+  <dc:date>2025</dc:date>
+
+  <!--
+    dc:type — Tipo di risorsa
+    Usiamo il vocabolario DCMI Type:
+    Image, Text, Sound, MovingImage, Dataset, Collection...
+  -->
+  <dc:type>Image</dc:type>
+  <dc:type xsi:type="dcterms:URI">
+    http://purl.org/dc/dcmitype/Image
+  </dc:type>
+
+  
+  <dc:format>image/jpeg</dc:format>
+
+  
+  <dc:identifier>borghi-calabresi/item/pentedattilo/001</dc:identifier>
+
+  <!--
+    dc:source — Fonte originale da cui proviene la risorsa
+  -->
+  <dc:source>
+    Wikimedia Commons — Category:Pentedattilo
+    https://commons.wikimedia.org/wiki/Category:Pentedattilo
+  </dc:source>
+
+  <!--
+    dc:language — Lingua del contenuto
+    Usiamo i codici ISO 639-1 (it = italiano)
+  -->
+  <dc:language>it</dc:language>
+
+  
+  <dc:relation>
+    Correlato a: Amendolea
+    URI: borghi-calabresi/item/amendolea/001
+  </dc:relation>
+  <dc:relation>
+    Correlato a: Roghudi Vecchio
+    URI: borghi-calabresi/item/roghudi/001
+  </dc:relation>
+
+  
+  <dcterms:spatial xsi:type="dcterms:URI">
+    https://www.geonames.org/2523956/pentedattilo.html
+  </dcterms:spatial>
+
+  <dc:coverage>
+    Pentedattilo, Melito di Porto Salvo, Reggio Calabria,
+    Calabria, Italia.
+    Coordinate: 37.9645° N, 15.7675° E.
+    GeoNames ID: 2523956.
+  </dc:coverage>
+
+  <!--
+    dcterms:temporal — Copertura temporale (estensione di DC)
+  -->
+  <dcterms:temporal>Secoli XI-XVIII (1783)</dcterms:temporal>
+
+  <!--
+    dc:rights — Diritti e licenza
+    Usiamo una licenza Creative Commons.
+  -->
+  <dc:rights>
+    Creative Commons Attribution-ShareAlike 4.0 International
+    https://creativecommons.org/licenses/by-sa/4.0/
+  </dc:rights>
+
+</metadata>

@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dati — Borghi Calabresi</title>
+
+  <!-- Metadati Dublin Core per questa pagina
+       dc:type = Dataset perché è una pagina di dati strutturati -->
+  <meta name="DC.title" content="Dati strutturati — Collezione borghi calabresi">
+  <meta name="DC.type" content="Dataset">
+  <meta name="DC.description"
+        content="Tabella strutturata con i metadati di tutti gli item
+                 della collezione e riconciliazione con i vocabolari
+                 controllati GeoNames, LCSH e VIAF.">
+  <meta name="DC.language" content="it">
+  <meta name="DC.rights" content="CC BY-NC 4.0">
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Serif+4:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+  <!-- Il nostro CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVBAR — identica alle altre pagine
+       "active" è su "Dati" perché siamo in questa pagina
+       ============================================================ -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-geo-alt-fill me-2"></i>Borghi Calabresi
+      </a>
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+              aria-controls="navbarNav"
+              aria-expanded="false"
+              aria-label="Apri menu di navigazione">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">
+              <i class="bi bi-house-fill me-1"></i>Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="catalogo.html">
+              <i class="bi bi-grid-fill me-1"></i>Catalogo
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="borgo.html">
+              <i class="bi bi-file-earmark-text-fill me-1"></i>Scheda Item
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="dati.html">
+              <i class="bi bi-table me-1"></i>Dati
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#progetto">
+              <i class="bi bi-info-circle-fill me-1"></i>Il Progetto
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HEADER PAGINA
+       ============================================================ -->
+  <header class="page-header">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active">Dati</li>
+        </ol>
+      </nav>
+      <h1 class="page-title">Dati strutturati</h1>
+      <p class="page-subtitle">
+        Tabella completa della collezione · Riconciliazione con vocabolari controllati
+      </p>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN
+       ============================================================ -->
+  <main class="py-5">
+    <div class="container">
+
+      
+      <section class="mb-5">
+        <div class="row g-4">
+
+          <!-- Box GeoNames -->
+          <div class="col-md-4">
+            <div class="vocab-info-card">
+              <div class="vocab-info-icon">G</div>
+              <h3>GeoNames</h3>
+              <p>
+                Vocabolario controllato per i <strong>luoghi geografici</strong>.
+                Ogni borgo è collegato al suo identificatore univoco GeoNames,
+                che include coordinate precise e nome ufficiale.
+              </p>
+              <a href="https://www.geonames.org/" target="_blank" rel="noopener">
+                geonames.org ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Box LCSH -->
+          <div class="col-md-4">
+            <div class="vocab-info-card">
+              <div class="vocab-info-icon">L</div>
+              <h3>LCSH</h3>
+              <p>
+                <strong>Library of Congress Subject Headings</strong>.
+                Vocabolario controllato per i soggetti tematici,
+                mantenuto dalla Biblioteca del Congresso degli USA.
+              </p>
+              <a href="https://id.loc.gov/authorities/subjects.html"
+                 target="_blank" rel="noopener">
+                id.loc.gov ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Box VIAF -->
+          <div class="col-md-4">
+            <div class="vocab-info-card">
+              <div class="vocab-info-icon">V</div>
+              <h3>VIAF</h3>
+              <p>
+                <strong>Virtual International Authority File</strong>.
+                Vocabolario controllato per le <strong>persone</strong>
+                (autori, fotografi, storici). Gestito dall'OCLC.
+              </p>
+              <a href="https://viaf.org/" target="_blank" rel="noopener">
+                viaf.org ↗
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SEZIONE: STRUMENTI TABELLA
+           Barra di ricerca e pulsante export
+           ============================================================ -->
+      <section class="mb-3">
+        <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between">
+
+          <!-- Ricerca nella tabella -->
+          <div class="table-search-wrapper">
+            <i class="bi bi-search table-search-icon"></i>
+            <input type="text"
+                   id="tableSearch"
+                   class="form-control table-search-input"
+                   placeholder="Cerca nella tabella...">
+            <!--
+              Questa ricerca funziona con JavaScript (in fondo alla pagina).
+              Mentre l'utente digita, le righe che non corrispondono
+              vengono nascoste automaticamente.
+            -->
+          </div>
+
+          
+          <button id="btnExportCSV" class="btn btn-export">
+            <i class="bi bi-download me-2"></i>Esporta CSV
+          </button>
+
+        </div>
+
+        <!-- Contatore righe visibili -->
+        <p class="table-counter mt-2" id="tableCounter">
+          Mostrati <strong>10</strong> item su 10
+        </p>
+      </section>
+
+      
+      <section class="mb-5">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover dati-table"
+                 id="datiTable">
+
+            <thead>
+              <tr>
+                
+                <th scope="col">#</th>
+                <th scope="col">dc:title</th>
+                <th scope="col">dc:type</th>
+                <th scope="col">dc:coverage (stato)</th>
+                <th scope="col">dc:date</th>
+                <th scope="col">
+                  GeoNames
+                  <small class="d-block fw-normal opacity-75">dcterms:spatial</small>
+                </th>
+                <th scope="col">
+                  LCSH
+                  <small class="d-block fw-normal opacity-75">dc:subject</small>
+                </th>
+                <th scope="col">
+                  VIAF
+                  <small class="d-block fw-normal opacity-75">dc:creator</small>
+                </th>
+                <th scope="col">dc:rights</th>
+                <th scope="col">Scheda</th>
+              </tr>
+            </thead>
+
+            <tbody id="datiTableBody">
+
+              <!-- riga 1: Pentedattilo -->
+              <tr>
+                <td>1</td>
+                <td>
+                  <strong>Pentedattilo</strong>
+                  <small class="d-block text-muted">
+                    Veduta del borgo medievale abbandonato
+                  </small>
+                </td>
+                <td>
+                  <!-- dc:type: usiamo il vocabolario DCMI Type -->
+                  <span class="type-badge type-image">
+                    <i class="bi bi-camera me-1"></i>Image
+                  </span>
+                </td>
+                <td>
+                  <span class="stato-badge stato-abbandonato">Abbandonato</span>
+                </td>
+                <td>sec. XI–1783</td>
+                <td>
+                  <!--
+                    RICONCILIAZIONE GEONAMES:
+                    Il link punta al record ufficiale del luogo.
+                    L'ID numerico (2523956) è l'identificatore univoco
+                    di Pentedattilo nel database GeoNames mondiale.
+                  -->
+                  <a href="https://www.geonames.org/2523956/"
+                     target="_blank" rel="noopener"
+                     class="authority-link-table">
+                    2523956 ↗
+                  </a>
+                  <small class="d-block text-muted">
+                    37.96°N 15.77°E
+                  </small>
+                </td>
+                <td>
+                  <!--
+                    RICONCILIAZIONE LCSH:
+                    Il soggetto "Ghost towns" ha un identificatore
+                    univoco nella Library of Congress.
+                  -->
+                  <a href="https://id.loc.gov/authorities/subjects/sh85055089.html"
+                     target="_blank" rel="noopener"
+                     class="authority-link-table">
+                    sh85055089 ↗
+                  </a>
+                  <small class="d-block text-muted">Ghost towns</small>
+                </td>
+                <td>
+                  <span class="text-muted fst-italic" style="font-size:0.8rem">
+                    N/A — autore ignoto
+                  </span>
+                </td>
+                <td>
+                  <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                     target="_blank" rel="noopener"
+                     class="license-link">CC BY-SA</a>
+                </td>
+                <td>
+                  <a href="borgo.html" class="btn-scheda" rel="item">
+                    <i class="bi bi-arrow-right-circle"></i>
+                  </a>
+                </td>
+              </tr>
+
+              <!-- riga 2: Roghudi Vecchio -->
+              <tr>
+                <td>2</td>
+                <td>
+                  <strong>Roghudi Vecchio</strong>
+                  <small class="d-block text-muted">
+                    Documentario video sul borgo grecanico
+                  </small>
+                </td>
+                <td>
+                  <span class="type-badge type-video">
+                    <i class="bi bi-camera-video me-1"></i>MovingImage
+                  </span>
+                </td>
+                <td>
+                  <span class="stato-badge stato-abbandonato">Abbandonato</span>
+                </td>
+                <td>evacuato 1971</td>
+                <td>
+                  <a href="https://www.geonames.org/2523427/"
+                     target="_blank" rel="noopener"
+                     class="authority-link-table">
+                    2523427 ↗
+                  </a>
+                  <small class="d-block text-muted">38.92°N 15.91°E</small>
+                </td>
+                <td>
+                  <a href="https://id.loc.gov/authorities/subjects/sh85055089.html"
+                     target="_blank" rel="noopener"
+                     class="authority-link-table">
+                    sh85055089 ↗
+                  </a>
+                  <small class="d-block text-muted">Ghost towns</small>
+                </td>
+                <td>
+                  <span class="text-muted fst-italic" style="font-size:0.8rem">
+                    N/A
+                  </span>
+                </td>
+                <td>
+                  <a href="https://creativecommons.org/licenses/by-nc/4.0/"
+                     target="_blank" rel="noopener"
+                     class="license-link">CC BY-NC</a>
+                </td>
+                <td>
+                  <a href="borgo.html" class="btn-scheda" rel="item">
+                    <i class="bi bi-arrow-right-circle"></i>
+                  </a>
+                </td>
+              </tr>
+
+              <!-- riga 3: Africo Vecchio -->
+              <tr>
+                <td>3</td>
+                <td>
+                  <strong>Africo Vecchio</strong>
+                  <small class="d-block text-muted">
+                    Documento archivistico sul borgo
+                  </small>
+                </td>
+                <td>
+                  <span class="type-badge type-testo">
+                    <i class="bi bi-file-text me-1"></i>Text
+                  </span>
+                </td>
+                <td>
+                  <span class="stato-badge stato-abbandonato">Abbandonato</span>
+                </td>
+                <td>evacuato 1951</td>
+                <td>
+                  <a href="https://www.geonames.org/2525362/"
+                     target="_blank" rel="noopener"
+                     class="authority-link-table">
+                    2525362 ↗
+                  </a>
+                  <small class="d-block text-muted">38.00°N 15.97°E</small>
+                </td>
+                <td>
+                  <a href="https://id.loc.gov/authorities/subjects/sh85055089.html"
+                     target="_blank" rel="noopener"
+                     class="authority-link-table">
+                    sh85055089 ↗
+                  </a>
+                  <small class="d-block text-muted">Ghost towns</small>
+                </td>
+                <td>
+                  
+                  <a href="https://viaf.org/viaf/61572340/"
+                     target="_blank" rel="noopener"
+                     class="authority-link-table">
+                    61572340 ↗
+                  </a>
+                  <small class="d-block text-muted">Corrado Stajano</small>
+                </td>
+                <td>
+                  <a href="https://creativecommons.org/licenses/by-nc/4.0/"
+                     target="_blank" rel="noopener"
+                     class="license-link">CC BY-NC</a>
+                </td>
+                <td>
+                  <a href="borgo.html" class="btn-scheda" rel="item">
+                    <i class="bi bi-arrow-right-circle"></i>
+                  </a>
+                </td>
+              </tr>
+
+              <!-- riga 4: Brancaleone Vecchia -->
+              <tr>
+                <td>4</td>
+                <td>
+                  <strong>Brancaleone Vecchia</strong>
+                  <small class="d-block text-muted">
+                    Fotografia aerea del borgo costiero
+                  </small>
+                </td>
+                <td>
+                  <span class="type-badge type-image">
+                    <i class="bi bi-camera me-1"></i>Image
+                  </span>
+                </td>
+                <td>
+                  <span class="stato-badge stato-abbandonato">Abbandonato</span>
+                </td>
+                <td>evacuato 1947</td>
+                <td>
+                  <a href="https://www.geonames.org/2525276/"
+                     target="_blank" rel="noopener"
+                     class="authority-link-table">
+                    2525276 ↗
+                  </a>
+                  <small class="d-block text-muted">37.96°N 16.10°E</small>
+                </td>
+                <td>
+                  <a href="https://id.loc.gov/authorities/subjects/sh85055089.html"
+                     target="_blank" rel="noopener"
+                     class="authority-link-table">
+                    sh85055089 ↗
+                  </a>
+                  <small class="d-block text-muted">Ghost towns</small>
+                </td>
+                <td>
+                  <span class="text-muted fst-italic" style="font-size:0.8rem">N/A</span>
+                </td>
+                <td>
+                  <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                     target="_blank" rel="noopener"
+                     class="license-link">CC BY-SA</a>
+                </td>
+                <td>
+                  <a href="borgo.html" class="btn-scheda" rel="item">
+                    <i class="bi bi-arrow-right-circle"></i>
+                  </a>
+                </td>
+              </tr>
+
+              <!-- riga 5: Samo -->
+              <tr>
+                <td>5</td>
+                <td>
+                  <strong>Samo</strong>
+                  <small class="d-block text-muted">
+                    Registrazione audio — testimonianza orale
+                  </small>
+                </td>
+                <td>
+                  <span class="type-badge type-audio">
+                    <i class="bi bi-mic me-1"></i>Sound
+                  </span>
+                </td>
+                <td>
+                  <span class="stato-badge stato-abbandonato">Abbandonato</span>
+                </td>
+                <td>sec. XX</td>
+                <td>
+                  <a href="https://www.geonames.org/2523183/"
+                     target="_blank" rel="noopener"
+                     class="authority-link-table">
+                    2523183 ↗
+                  </a>
+                  <small class="d-block text-muted">38.02°N 16.03°E</small>
+                </td>
+                <td>
+                  <a href="https://id.loc.gov/authorities/subjects/sh85061689.html"
+                     target="_blank" rel="noopener"
+                     class="authority-link-table">
+                    sh85061689 ↗
+                  </a>
+                  <small class="d-block text-muted">History — oral</small>
+                </td>
+                <td>
+                  <span class="text-muted fst-italic" style="font-size:0.8rem">N/A</span>
+                </td>
+                <td>
+                  <a href="https://creativecommons.org/licenses/by-nc/4.0/"
+                     target="_blank" rel="noopener"
+                     class="license-link">CC BY-NC</a>
+                </td>
+                <td>
+                  <a href="borgo.html" class="btn-scheda" rel="item">
+                    <i class="bi bi-arrow-right-circle"></i>
+                  </a>
+                </td>
+              </tr>
+
+              <!-- riga 6: Canolo Vecchio -->
+              <tr>
+                <td>6</td>
+                <td>
+                  <strong>Canolo Vecchio</strong>
+                  <small class="d-block text-muted">
+                    Cartografia storica del borgo
+                  </small>
+                </td>
+                <td>
+                  <span class="type-badge type-cartografia">
+                    <i class="bi bi-map me-1"></i>Image
+                  </span>
+                </td>
+                <td>
+                  <span class="stato-badge stato-abbandonato">Abbandonato</span>
+                </td>
+                <td>abbandonato 1783</td>
+                <td>
+                  <a href="https://www.geonames.org/2525578/"
+                     target="_blank" rel="noopener"
+                     class="authority-link-table">
+                    2525578 ↗
+                  </a>
+                  <small class="d-block text-muted">38.10°N 16.05°E</small>
+                </td>
+                <td>
+                  <a href="https://id.loc.gov/authorities/subjects/sh85020195.html"
+                     target="_blank" rel="noopener"
+                     class="authority-link-table">
+                    sh85020195 ↗
+                  </a>
+                  <small class="d-block text-muted">Cartography — hist.</small>
+                </td>
+                <td>
+                  <span class="text-muted fst-italic" style="font-size:0.8rem">N/A</span>
+                </td>
+                <td>
+                  <span class="license-link">Public Domain</span>
+                </td>
+                <td>
+                  <a href="borgo.html" class="btn-scheda" rel="item">
+                    <i class="bi bi-arrow-right-circle"></i>
+                  </a>
+                </td>
+              </tr>
+
+              <!-- riga 7: Ferruzzano Vecchio -->
+              <tr>
+                <td>7</td>
+                <td>
+                  <strong>Ferruzzano Vecchio</strong>
+                  <small class="d-block text-muted">
+                    Fotografia delle rovine
+                  </small>
+                </td>
+                <td>
+                  <span class="type-badge type-image">
+                    <i class="bi bi-camera me-1"></i>Image
+                  </span>
+                </td>
+                <td>
+                  <span class="stato-badge stato-abbandonato">Abbandonato</span>
+                </td>
+                <td>evacuato 1947</td>
+                <td>
+                  <a href="https://www.geonames.org/2524493/"
+                     target="_blank" rel="noopener"
+                     class="authority-link-table">
+                    2524493 ↗
+                  </a>
+                  <small class="d-block text-muted">38.04°N 16.11°E</small>
+                </td>
+                <td>
+                  <a href="https://id.loc.gov/authorities/subjects/sh85055089.html"
+                     target="_blank" rel="noopener"
+                     class="authority-link-table">
+                    sh85055089 ↗
+                  </a>
+                  <small class="d-block text-muted">Ghost towns</small>
+                </td>
+                <td>
+                  <span class="text-muted fst-italic" style="font-size:0.8rem">N/A</span>
+                </td>
+                <td>
+                  <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                     target="_blank" rel="noopener"
+                     class="license-link">CC BY-SA</a>
+                </td>
+                <td>
+                  <a href="borgo.html" class="btn-scheda" rel="item">
+                    <i class="bi bi-arrow-right-circle"></i>
+                  </a>
+                </td>
+              </tr>
+
+              <!-- riga 8: Galatro -->
+              <tr>
+                <td>8</td>
+                <td>
+                  <strong>Galatro</strong>
+                  <small class="d-block text-muted">
+                    Testo — caso studio di rigenerazione
+                  </small>
+                </td>
+                <td>
+                  <span class="type-badge type-testo">
+                    <i class="bi bi-file-text me-1"></i>Text
+                  </span>
+                </td>
+                <td>
+                  <span class="stato-badge stato-rigenerazione">In rigenerazione</span>
+                </td>
+                <td>progetto dal 2018</td>
+                <td>
+                  <a href="https://www.geonames.org/2524654/"
+                     target="_blank" rel="noopener"
+                     class="authority-link-table">
+                    2524654 ↗
+                  </a>
+                  <small class="d-block text-muted">38.29°N 16.17°E</small>
+                </td>
+                <td>
+                  <a href="https://id.loc.gov/authorities/subjects/sh85114250.html"
+                     target="_blank" rel="noopener"
+                     class="authority-link-table">
+                    sh85114250 ↗
+                  </a>
+                  <small class="d-block text-muted">Rural renewal</small>
+                </td>
+                <td>
+                  <span class="text-muted fst-italic" style="font-size:0.8rem">N/A</span>
+                </td>
+                <td>
+                  <a href="https://creativecommons.org/licenses/by-nc/4.0/"
+                     target="_blank" rel="noopener"
+                     class="license-link">CC BY-NC</a>
+                </td>
+                <td>
+                  <a href="borgo.html" class="btn-scheda" rel="item">
+                    <i class="bi bi-arrow-right-circle"></i>
+                  </a>
+                </td>
+              </tr>
+
+              <!-- riga 9: Amendolea -->
+              <tr>
+                <td>9</td>
+                <td>
+                  <strong>Amendolea</strong>
+                  <small class="d-block text-muted">
+                    Fotografia del castello normanno
+                  </small>
+                </td>
+                <td>
+                  <span class="type-badge type-image">
+                    <i class="bi bi-camera me-1"></i>Image
+                  </span>
+                </td>
+                <td>
+                  <span class="stato-badge stato-abbandonato">Abbandonato</span>
+                </td>
+                <td>abbandonato 1971</td>
+                <td>
+                  <a href="https://www.geonames.org/2525563/"
+                     target="_blank" rel="noopener"
+                     class="authority-link-table">
+                    2525563 ↗
+                  </a>
+                  <small class="d-block text-muted">37.98°N 15.89°E</small>
+                </td>
+                <td>
+                  <a href="https://id.loc.gov/authorities/subjects/sh85055089.html"
+                     target="_blank" rel="noopener"
+                     class="authority-link-table">
+                    sh85055089 ↗
+                  </a>
+                  <small class="d-block text-muted">Ghost towns</small>
+                </td>
+                <td>
+                  <span class="text-muted fst-italic" style="font-size:0.8rem">N/A</span>
+                </td>
+                <td>
+                  <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                     target="_blank" rel="noopener"
+                     class="license-link">CC BY-SA</a>
+                </td>
+                <td>
+                  <a href="borgo.html" class="btn-scheda" rel="item">
+                    <i class="bi bi-arrow-right-circle"></i>
+                  </a>
+                </td>
+              </tr>
+
+              <!-- riga 10: Polsi -->
+              <tr>
+                <td>10</td>
+                <td>
+                  <strong>Polsi — Santuario</strong>
+                  <small class="d-block text-muted">
+                    Audio — festa annuale della Madonna
+                  </small>
+                </td>
+                <td>
+                  <span class="type-badge type-audio">
+                    <i class="bi bi-mic me-1"></i>Sound
+                  </span>
+                </td>
+                <td>
+                  <span class="stato-badge stato-attivo">Attivo</span>
+                </td>
+                <td>sec. XII – oggi</td>
+                <td>
+                  <a href="https://www.geonames.org/2523735/"
+                     target="_blank" rel="noopener"
+                     class="authority-link-table">
+                    2523735 ↗
+                  </a>
+                  <small class="d-block text-muted">38.04°N 15.86°E</small>
+                </td>
+                <td>
+                  <a href="https://id.loc.gov/authorities/subjects/sh85062447.html"
+                     target="_blank" rel="noopener"
+                     class="authority-link-table">
+                    sh85062447 ↗
+                  </a>
+                  <small class="d-block text-muted">Holy shrines</small>
+                </td>
+                <td>
+                  <span class="text-muted fst-italic" style="font-size:0.8rem">N/A</span>
+                </td>
+                <td>
+                  <a href="https://creativecommons.org/licenses/by-nc/4.0/"
+                     target="_blank" rel="noopener"
+                     class="license-link">CC BY-NC</a>
+                </td>
+                <td>
+                  <a href="borgo.html" class="btn-scheda" rel="item">
+                    <i class="bi bi-arrow-right-circle"></i>
+                  </a>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <!-- Fine tabella -->
+
+      
+      <section class="note-section mb-5">
+        <h2 class="section-title-item">
+          <i class="bi bi-info-circle me-2"></i>Note metodologiche
+        </h2>
+        <div class="row g-4">
+
+          <div class="col-md-6">
+            <div class="nota-card">
+              <h4>dc:type — DCMI Type Vocabulary</h4>
+              <p>
+                I valori del campo dc:type seguono il vocabolario
+                ufficiale DCMI: <em>Image</em> per fotografie e cartografie,
+                <em>MovingImage</em> per video, <em>Sound</em> per audio,
+                <em>Text</em> per documenti scritti.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="nota-card">
+              <h4>VIAF — casi di N/A</h4>
+              <p>
+                Il campo VIAF è N/A per la maggior parte degli item
+                perché le fotografie e i video hanno autori non identificati.
+                VIAF è applicato solo quando il creatore è noto
+                (come nel caso di Corrado Stajano per Africo Vecchio).
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="nota-card">
+              <h4>dcterms:spatial</h4>
+              <p>
+                La colonna GeoNames corrisponde all'elemento
+                <em>dcterms:spatial</em> di Dublin Core Terms
+                (versione estesa del DC base). Fornisce un
+                identificatore geografico univoco e le coordinate
+                precise di ogni borgo.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="nota-card">
+              <h4>Licenze Creative Commons</h4>
+              <p>
+                Le licenze CC garantiscono la riusabilità dei dati
+                (principio FAIR — Reusable). CC BY-SA permette il riuso
+                con attribuzione. CC BY-NC permette il riuso solo per
+                scopi non commerciali.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="site-footer py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h4 class="footer-title">Borghi Calabresi</h4>
+          <p class="footer-text">
+            Archivio digitale del patrimonio culturale territoriale calabrese.
+          </p>
+          <p class="footer-text">
+            Licenza:
+            <a href="https://creativecommons.org/licenses/by-nc/4.0/"
+               target="_blank" rel="noopener">CC BY-NC 4.0</a>
+          </p>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h4 class="footer-title">Navigazione</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalogo.html">Catalogo</a></li>
+            <li><a href="borgo.html">Scheda Item</a></li>
+            <li><a href="dati.html">Dati</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h4 class="footer-title">Risorse esterne</h4>
+          <ul class="footer-links">
+            <li><a href="https://www.dublincore.org/" target="_blank" rel="noopener">Dublin Core ↗</a></li>
+            <li><a href="https://www.tei-c.org/" target="_blank" rel="noopener">TEI-C ↗</a></li>
+            <li><a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames ↗</a></li>
+            <li><a href="https://viaf.org/" target="_blank" rel="noopener">VIAF ↗</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h4 class="footer-title">File dati</h4>
+          <ul class="footer-links">
+            <li>
+              <a href="xml/metadata.xml" target="_blank">
+                <i class="bi bi-file-code me-1"></i>XML Dublin Core
+              </a>
+            </li>
+            <li>
+              <a href="xml/tei.xml" target="_blank">
+                <i class="bi bi-file-code me-1"></i>XML TEI
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-divider mt-4">
+      <div class="row">
+        <div class="col text-center">
+          <small class="footer-copy">
+            Realizzato con HTML5, Bootstrap 5, Leaflet,
+            Dublin Core e TEI — Pubblicato su GitHub Pages
+          </small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+
+    // ============================================================
+    // RICERCA NELLA TABELLA
+    // Filtra le righe mentre l'utente digita nella barra di ricerca
+    // ============================================================
+    document.getElementById('tableSearch').addEventListener('input', function() {
+
+      
+      var testo = this.value.toLowerCase();
+
+      
+      var righe = document.querySelectorAll('#datiTableBody tr');
+      var visibili = 0;
+
+      righe.forEach(function(riga) {
+        /*
+          textContent = tutto il testo della riga (tutte le celle)
+          Se il testo della riga contiene quello cercato,
+          mostriamo la riga, altrimenti la nascondiamo
+        */
+        if (riga.textContent.toLowerCase().includes(testo)) {
+          riga.style.display = '';   // mostra la riga
+          visibili++;
+        } else {
+          riga.style.display = 'none';  // nasconde la riga
+        }
+      });
+
+      // Aggiorno il contatore
+      document.getElementById('tableCounter').innerHTML =
+        'Mostrati <strong>' + visibili + '</strong> item su 10';
+    });
+
+    // ============================================================
+    // EXPORT CSV
+    // Scarica i dati della tabella in formato CSV
+    //
+    // CSV = Comma Separated Values: file di testo dove ogni
+    // valore è separato da una virgola. Si apre con Excel,
+    // Google Sheets, LibreOffice. È un formato aperto.
+    // ============================================================
+    document.getElementById('btnExportCSV').addEventListener('click', function() {
+
+      // Intestazioni delle colonne
+      var csv = 'ID,Titolo,Tipo,Stato,Data,GeoNames ID,LCSH ID,VIAF ID,Licenza\n';
+
+      // Dati di ogni borgo
+      var dati = [
+        ['1','Pentedattilo','Image','Abbandonato','sec. XI-1783','2523956','sh85055089','N/A','CC BY-SA'],
+        ['2','Roghudi Vecchio','MovingImage','Abbandonato','evacuato 1971','2523427','sh85055089','N/A','CC BY-NC'],
+        ['3','Africo Vecchio','Text','Abbandonato','evacuato 1951','2525362','sh85055089','61572340','CC BY-NC'],
+        ['4','Brancaleone Vecchia','Image','Abbandonato','evacuato 1947','2525276','sh85055089','N/A','CC BY-SA'],
+        ['5','Samo','Sound','Abbandonato','sec. XX','2523183','sh85061689','N/A','CC BY-NC'],
+        ['6','Canolo Vecchio','Image','Abbandonato','1783','2525578','sh85020195','N/A','Public Domain'],
+        ['7','Ferruzzano Vecchio','Image','Abbandonato','evacuato 1947','2524493','sh85055089','N/A','CC BY-SA'],
+        ['8','Galatro','Text','In rigenerazione','dal 2018','2524654','sh85114250','N/A','CC BY-NC'],
+        ['9','Amendolea','Image','Abbandonato','1971','2525563','sh85055089','N/A','CC BY-SA'],
+        ['10','Polsi - Santuario','Sound','Attivo','sec. XII-oggi','2523735','sh85062447','N/A','CC BY-NC'],
+      ];
+
+      // Costruisco il CSV riga per riga
+      dati.forEach(function(riga) {
+        csv += riga.join(',') + '\n';
+      });
+
+      
+      var link = document.createElement('a');
+      link.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+      link.download = 'borghi-calabresi-dati.csv';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
+
+    // Navbar scroll
+    window.addEventListener('scroll', function() {
+      var navbar = document.getElementById('mainNav');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+  </script>
+
+</body>
+</html>
